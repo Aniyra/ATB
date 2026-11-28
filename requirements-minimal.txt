@@ -1,0 +1,8 @@
+# ATB 最小环境依赖清单
+#
+# 只保留 C3 矩阵中 minimal 环境实际可用的两个可选包：
+#   pillow -> png / jpg
+#   pyyaml -> yaml
+# 文档 / 视频 / 压缩包 / 音频解析器一律不装；相关格式在矩阵中为 degraded 或 untested。
+pillow>=10.0
+pyyaml>=6.0

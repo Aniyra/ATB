@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -51,8 +52,32 @@ class ErrorMappingTest(unittest.TestCase):
             read_file(path, ReadOptions(encoding="utf-8"))
         self.assertEqual(ctx.exception.code, "ATB-E03001")
 
+    def test_7z_without_dependency_raises_e11001(self):
+        """缺 py7zr 时必须抛明确的依赖错误码，而不是 ModuleNotFoundError。"""
+        path = self._path("probe.7z")
+        try:
+            import py7zr
+        except ImportError:
+            # 只需要通过格式探测；解析器会在打开前先因缺依赖而失败
+            with open(path, "wb") as f:
+                f.write(b"7z\xbc\xaf\x27\x1c" + b"\x00" * 32)
+        else:
+            src = self._path("probe.txt")
+            with open(src, "w", encoding="utf-8") as f:
+                f.write("probe")
+            with py7zr.SevenZipFile(path, "w") as z:
+                z.write(src, "probe.txt")
+
+        with mock.patch.dict(sys.modules, {"py7zr": None}):
+            with self.assertRaises(AtbError) as ctx:
+                read_file(path)
+        self.assertEqual(ctx.exception.code, "ATB-E11001")
+
     def test_encrypted_7z_requires_password(self):
-        import py7zr
+        try:
+            import py7zr
+        except ImportError:
+            self.skipTest("需要 py7zr 才能构造加密 7z 样本")
 
         src = self._path("inside.txt")
         with open(src, "w", encoding="utf-8") as f:

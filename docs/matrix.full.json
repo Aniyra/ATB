@@ -1,0 +1,4116 @@
+{
+  "denominator": {
+    "declared": 107,
+    "undeclared": 67,
+    "variants": 1,
+    "total": 174
+  },
+  "formats": [
+    {
+      "format_id": "pdf",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": "L3",
+      "status": "pass",
+      "fixtures": [
+        "tests/fixtures/pdf/sample_01.pdf"
+      ],
+      "evidence": {
+        "ok": true,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": "a96ffb8da39d5df5fe229bcf2c9f4ee1b4bb7318f37941cf9a65f32592bfb3d8",
+        "expect_level": "L3",
+        "declared_level": "L3",
+        "reason": "L3 满足声明 L3",
+        "measured": {
+          "l1": {
+            "format_id": "pdf",
+            "expected_format_id": "pdf",
+            "mime": "application/pdf",
+            "satisfied": true
+          },
+          "l2": {
+            "missing": [],
+            "satisfied": true
+          },
+          "l3": {
+            "missing_block_types": [],
+            "text_chars": 101,
+            "tables": [],
+            "satisfied": true
+          },
+          "actual_level": "L3"
+        }
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "docx",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": "L3",
+      "status": "pass",
+      "fixtures": [
+        "tests/fixtures/docx/sample_01.docx"
+      ],
+      "evidence": {
+        "ok": true,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": "a5a80617affd03cb3bdd272e0416f542d51bef1f3820bc215daf71833212cb90",
+        "expect_level": "L3",
+        "declared_level": "L3",
+        "reason": "L3 满足声明 L3",
+        "measured": {
+          "l1": {
+            "format_id": "docx",
+            "expected_format_id": "docx",
+            "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "satisfied": true
+          },
+          "l2": {
+            "missing": [],
+            "satisfied": true
+          },
+          "l3": {
+            "missing_block_types": [],
+            "text_chars": 64,
+            "tables": [
+              {
+                "rows": 2,
+                "columns": 2
+              }
+            ],
+            "satisfied": true
+          },
+          "actual_level": "L3"
+        }
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "docm",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "xlsx",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": "L3",
+      "status": "pass",
+      "fixtures": [
+        "tests/fixtures/xlsx/sample_01.xlsx"
+      ],
+      "evidence": {
+        "ok": true,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": "5d4195a43d27bc1f0c7aee5c7f433fc9a69a4f3921758b19bed56c05780e088c",
+        "expect_level": "L3",
+        "declared_level": "L3",
+        "reason": "L3 满足声明 L3",
+        "measured": {
+          "l1": {
+            "format_id": "xlsx",
+            "expected_format_id": "xlsx",
+            "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "satisfied": true
+          },
+          "l2": {
+            "missing": [],
+            "satisfied": true
+          },
+          "l3": {
+            "missing_block_types": [],
+            "text_chars": 44,
+            "tables": [
+              {
+                "rows": 2,
+                "columns": 2
+              },
+              {
+                "rows": 2,
+                "columns": 2
+              }
+            ],
+            "satisfied": true
+          },
+          "actual_level": "L3"
+        }
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "xlsm",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "pptx",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": "L3",
+      "status": "pass",
+      "fixtures": [
+        "tests/fixtures/pptx/sample_01.pptx"
+      ],
+      "evidence": {
+        "ok": true,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": "47d4e05c8113924fd97cb9e0096bbe60effec6d3934f1611a0e3002f845879b0",
+        "expect_level": "L3",
+        "declared_level": "L3",
+        "reason": "L3 满足声明 L3",
+        "measured": {
+          "l1": {
+            "format_id": "pptx",
+            "expected_format_id": "pptx",
+            "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            "satisfied": true
+          },
+          "l2": {
+            "missing": [],
+            "satisfied": true
+          },
+          "l3": {
+            "missing_block_types": [],
+            "text_chars": 66,
+            "tables": [
+              {
+                "rows": 2,
+                "columns": 2
+              }
+            ],
+            "satisfied": true
+          },
+          "actual_level": "L3"
+        }
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "pptm",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "odt",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "ods",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "odp",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "doc",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "xls",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "ppt",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "wps",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "et",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "dps",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "txt",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": "L3",
+      "status": "pass",
+      "fixtures": [
+        "tests/fixtures/txt/sample_01.txt"
+      ],
+      "evidence": {
+        "ok": true,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": "f659addbb519ee509e6218c626d509957b385cef8f05b3b497a663e5a638f119",
+        "expect_level": "L3",
+        "declared_level": "L3",
+        "reason": "L3 满足声明 L3",
+        "measured": {
+          "l1": {
+            "format_id": "txt",
+            "expected_format_id": "txt",
+            "mime": "text/plain",
+            "satisfied": true
+          },
+          "l2": {
+            "missing": [],
+            "satisfied": true
+          },
+          "l3": {
+            "missing_block_types": [],
+            "text_chars": 36,
+            "tables": [],
+            "satisfied": true
+          },
+          "actual_level": "L3"
+        }
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "md",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": "L3",
+      "status": "pass",
+      "fixtures": [
+        "tests/fixtures/md/sample_01.md"
+      ],
+      "evidence": {
+        "ok": true,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": "ea7038544162304d369bd9255bef84371227e71ccce8e42f7ca5000e6b73a0c9",
+        "expect_level": "L3",
+        "declared_level": "L3",
+        "reason": "L3 满足声明 L3",
+        "measured": {
+          "l1": {
+            "format_id": "md",
+            "expected_format_id": "md",
+            "mime": "text/markdown",
+            "satisfied": true
+          },
+          "l2": {
+            "missing": [],
+            "satisfied": true
+          },
+          "l3": {
+            "missing_block_types": [],
+            "text_chars": 65,
+            "tables": [],
+            "satisfied": true
+          },
+          "actual_level": "L3"
+        }
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "rst",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "log",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "ini",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "cfg",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "properties",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "py",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "js",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "typescript",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "java",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "go",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "rs",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "c",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "cpp",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "cs",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "sql",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "sh",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "ps1",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "html",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": "L3",
+      "status": "pass",
+      "fixtures": [
+        "tests/fixtures/html/sample_01.html"
+      ],
+      "evidence": {
+        "ok": true,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": "0b30ad8648bd0c616f167cd82f94fa1eecdd13caa6f1409be1543616163c45ed",
+        "expect_level": "L3",
+        "declared_level": "L3",
+        "reason": "L3 满足声明 L3",
+        "measured": {
+          "l1": {
+            "format_id": "html",
+            "expected_format_id": "html",
+            "mime": "text/html",
+            "satisfied": true
+          },
+          "l2": {
+            "missing": [],
+            "satisfied": true
+          },
+          "l3": {
+            "missing_block_types": [],
+            "text_chars": 87,
+            "tables": [
+              {
+                "rows": 2,
+                "columns": 2
+              }
+            ],
+            "satisfied": true
+          },
+          "actual_level": "L3"
+        }
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "htm",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "xml",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "svg",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "rss",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "atom",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "json",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": "L3",
+      "status": "pass",
+      "fixtures": [
+        "tests/fixtures/json/sample_01.json"
+      ],
+      "evidence": {
+        "ok": true,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": "930f9c2e15293ee8faf31845831fe8adce33f8691d6a04bb48c344853f1d8924",
+        "expect_level": "L3",
+        "declared_level": "L3",
+        "reason": "L3 满足声明 L3",
+        "measured": {
+          "l1": {
+            "format_id": "json",
+            "expected_format_id": "json",
+            "mime": "application/json",
+            "satisfied": true
+          },
+          "l2": {
+            "missing": [],
+            "satisfied": true
+          },
+          "l3": {
+            "missing_block_types": [],
+            "text_chars": 57,
+            "tables": [],
+            "satisfied": true
+          },
+          "actual_level": "L3"
+        }
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "jsonl",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": "L3",
+      "status": "pass",
+      "fixtures": [
+        "tests/fixtures/jsonl/sample_01.jsonl"
+      ],
+      "evidence": {
+        "ok": true,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": "e26b9f907f9eb0bbc73c26db84897baff5efbda2cc6da3ad4f64f1ff578176bf",
+        "expect_level": "L3",
+        "declared_level": "L3",
+        "reason": "L3 满足声明 L3",
+        "measured": {
+          "l1": {
+            "format_id": "jsonl",
+            "expected_format_id": "jsonl",
+            "mime": "application/json",
+            "satisfied": true
+          },
+          "l2": {
+            "missing": [],
+            "satisfied": true
+          },
+          "l3": {
+            "missing_block_types": [],
+            "text_chars": 51,
+            "tables": [],
+            "satisfied": true
+          },
+          "actual_level": "L3"
+        }
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "yaml",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": "L3",
+      "status": "pass",
+      "fixtures": [
+        "tests/fixtures/yaml/sample_01.yaml"
+      ],
+      "evidence": {
+        "ok": true,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": "2c33d52f653d1a06623f56bb11063f0e654f1900a1cd718470e84f613235d3f5",
+        "expect_level": "L2",
+        "declared_level": "L2",
+        "reason": "L3 满足声明 L2",
+        "measured": {
+          "l1": {
+            "format_id": "yaml",
+            "expected_format_id": "yaml",
+            "mime": "application/json",
+            "satisfied": true
+          },
+          "l2": {
+            "missing": [],
+            "satisfied": true
+          },
+          "l3": {
+            "missing_block_types": [],
+            "text_chars": 33,
+            "tables": [],
+            "satisfied": true
+          },
+          "actual_level": "L3"
+        }
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "toml",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "csv",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": "L3",
+      "status": "pass",
+      "fixtures": [
+        "tests/fixtures/csv/sample_01.csv"
+      ],
+      "evidence": {
+        "ok": true,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": "5176a7cf8ee69e0ae6e55c9115f71ed08d7d1c725bdbf9e57074123868959e52",
+        "expect_level": "L3",
+        "declared_level": "L3",
+        "reason": "L3 满足声明 L3",
+        "measured": {
+          "l1": {
+            "format_id": "csv",
+            "expected_format_id": "csv",
+            "mime": "text/csv",
+            "satisfied": true
+          },
+          "l2": {
+            "missing": [],
+            "satisfied": true
+          },
+          "l3": {
+            "missing_block_types": [],
+            "text_chars": 26,
+            "tables": [
+              {
+                "rows": 3,
+                "columns": 2
+              }
+            ],
+            "satisfied": true
+          },
+          "actual_level": "L3"
+        }
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "tsv",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "sqlite",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": "L3",
+      "status": "pass",
+      "fixtures": [
+        "tests/fixtures/sqlite/sample_01.sqlite"
+      ],
+      "evidence": {
+        "ok": true,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": "d26b54d7273053b392cc9ee5c25811b8625122052a24c1df2b2eb4f086b0afce",
+        "expect_level": "L3",
+        "declared_level": "L3",
+        "reason": "L3 满足声明 L3",
+        "measured": {
+          "l1": {
+            "format_id": "sqlite",
+            "expected_format_id": "sqlite",
+            "mime": "application/vnd.sqlite3",
+            "satisfied": true
+          },
+          "l2": {
+            "missing": [],
+            "satisfied": true
+          },
+          "l3": {
+            "missing_block_types": [],
+            "text_chars": 21,
+            "tables": [
+              {
+                "rows": 2,
+                "columns": 2
+              }
+            ],
+            "satisfied": true
+          },
+          "actual_level": "L3"
+        }
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "db",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L3",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "parquet",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "arrow",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "feather",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "epub",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L3",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "mobi",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "azw3",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "fb2",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "cbz",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "cbr",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "png",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": "L3",
+      "status": "pass",
+      "fixtures": [
+        "tests/fixtures/png/sample_01.png"
+      ],
+      "evidence": {
+        "ok": true,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": "221f07b023c567cf44433030e5d1ea6db4656b76ed62b55ef442aa055aac554b",
+        "expect_level": "L3",
+        "declared_level": "L3",
+        "reason": "L3 满足声明 L3",
+        "measured": {
+          "l1": {
+            "format_id": "png",
+            "expected_format_id": "png",
+            "mime": "image/png",
+            "satisfied": true
+          },
+          "l2": {
+            "missing": [],
+            "satisfied": true
+          },
+          "l3": {
+            "missing_block_types": [],
+            "text_chars": 12,
+            "tables": [],
+            "satisfied": true
+          },
+          "actual_level": "L3"
+        }
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "jpg",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": "L3",
+      "status": "pass",
+      "fixtures": [
+        "tests/fixtures/jpg/sample_01.jpg"
+      ],
+      "evidence": {
+        "ok": true,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": "b209ce20b7e5ace99743ff1310153c1ded1f8ef48d39a09f81e6a52de86e650d",
+        "expect_level": "L2",
+        "declared_level": "L2",
+        "reason": "L3 满足声明 L2",
+        "measured": {
+          "l1": {
+            "format_id": "jpg",
+            "expected_format_id": "jpg",
+            "mime": "image/jpeg",
+            "satisfied": true
+          },
+          "l2": {
+            "missing": [],
+            "satisfied": true
+          },
+          "l3": {
+            "missing_block_types": [],
+            "text_chars": 13,
+            "tables": [],
+            "satisfied": true
+          },
+          "actual_level": "L3"
+        }
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "webp",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "gif",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "tiff",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "bmp",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "heic",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L3",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "avif",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "psd",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "ico",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "mp3",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": "L3",
+      "status": "pass",
+      "fixtures": [
+        "tests/fixtures/mp3/sample_01.mp3"
+      ],
+      "evidence": {
+        "ok": true,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": "bcc0935fab99b5353ad2bf56f638bcf93ab5236241bdcedb8efce66b38364bd9",
+        "expect_level": "L2",
+        "declared_level": "L2",
+        "reason": "L3 满足声明 L2",
+        "measured": {
+          "l1": {
+            "format_id": "mp3",
+            "expected_format_id": "mp3",
+            "mime": "audio/mpeg",
+            "satisfied": true
+          },
+          "l2": {
+            "missing": [],
+            "satisfied": true
+          },
+          "l3": {
+            "missing_block_types": [],
+            "text_chars": 13,
+            "tables": [],
+            "satisfied": true
+          },
+          "actual_level": "L3"
+        }
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "flac",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "wav",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": "L3",
+      "status": "pass",
+      "fixtures": [
+        "tests/fixtures/wav/sample_01.wav"
+      ],
+      "evidence": {
+        "ok": true,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": "cc6b659211639f2ebad187bddf44141407b490f75ada78998e4af7a5336980c6",
+        "expect_level": "L2",
+        "declared_level": "L2",
+        "reason": "L3 满足声明 L2",
+        "measured": {
+          "l1": {
+            "format_id": "wav",
+            "expected_format_id": "wav",
+            "mime": "audio/wav",
+            "satisfied": true
+          },
+          "l2": {
+            "missing": [],
+            "satisfied": true
+          },
+          "l3": {
+            "missing_block_types": [],
+            "text_chars": 13,
+            "tables": [],
+            "satisfied": true
+          },
+          "actual_level": "L3"
+        }
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "m4a",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "ogg",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "opus",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "mp4",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": "L3",
+      "status": "pass",
+      "fixtures": [
+        "tests/fixtures/mp4/sample_01.mp4"
+      ],
+      "evidence": {
+        "ok": true,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": "faeba7bd3a381c439a2091e4ac09d027a5c8f1f2f3b868a83beecfa407e33adf",
+        "expect_level": "L3",
+        "declared_level": "L3",
+        "reason": "L3 满足声明 L3",
+        "measured": {
+          "l1": {
+            "format_id": "mp4",
+            "expected_format_id": "mp4",
+            "mime": "video/mp4",
+            "satisfied": true
+          },
+          "l2": {
+            "missing": [],
+            "satisfied": true
+          },
+          "l3": {
+            "missing_block_types": [],
+            "text_chars": 71,
+            "tables": [],
+            "satisfied": true
+          },
+          "actual_level": "L3"
+        }
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "mkv",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L3",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "avi",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "mov",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "webm",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "zip",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": "L3",
+      "status": "pass",
+      "fixtures": [
+        "tests/fixtures/zip/sample_01.zip"
+      ],
+      "evidence": {
+        "ok": true,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": "4cbb9d8806ba784b37ccd75f77dd6ae010b2164e1c3ebc02ea0bcb1e0f75102d",
+        "expect_level": "L3",
+        "declared_level": "L3",
+        "reason": "L3 满足声明 L3",
+        "measured": {
+          "l1": {
+            "format_id": "zip",
+            "expected_format_id": "zip",
+            "mime": "application/zip",
+            "satisfied": true
+          },
+          "l2": {
+            "missing": [],
+            "satisfied": true
+          },
+          "l3": {
+            "missing_block_types": [],
+            "text_chars": 40,
+            "tables": [
+              {
+                "rows": 2,
+                "columns": 5
+              }
+            ],
+            "satisfied": true
+          },
+          "actual_level": "L3"
+        }
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "7z",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L3",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "rar",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "tar",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L3",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "gz",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L3",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "bz2",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "xz",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "jar",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "apk",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "whl",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "iso",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L3",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "srt",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": "L3",
+      "status": "pass",
+      "fixtures": [
+        "tests/fixtures/srt/sample_01.srt"
+      ],
+      "evidence": {
+        "ok": true,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": "895396cf7ee22304b05e0b923c3937bd41a7388ff312408d7938243a76ebc094",
+        "expect_level": "L3",
+        "declared_level": "L3",
+        "reason": "L3 满足声明 L3",
+        "measured": {
+          "l1": {
+            "format_id": "srt",
+            "expected_format_id": "srt",
+            "mime": "text/vtt",
+            "satisfied": true
+          },
+          "l2": {
+            "missing": [],
+            "satisfied": true
+          },
+          "l3": {
+            "missing_block_types": [],
+            "text_chars": 38,
+            "tables": [],
+            "satisfied": true
+          },
+          "actual_level": "L3"
+        }
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "vtt",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "ass",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "ssa",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "lrc",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "eml",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": "L3",
+      "status": "pass",
+      "fixtures": [
+        "tests/fixtures/eml/sample_01.eml"
+      ],
+      "evidence": {
+        "ok": true,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": "27116ade12e717bd3bc3c0149f5d54ea771e4e4b92d570139eaac2047c633dfd",
+        "expect_level": "L2",
+        "declared_level": "L2",
+        "reason": "L3 满足声明 L2",
+        "measured": {
+          "l1": {
+            "format_id": "eml",
+            "expected_format_id": "eml",
+            "mime": "message/rfc822",
+            "satisfied": true
+          },
+          "l2": {
+            "missing": [],
+            "satisfied": true
+          },
+          "l3": {
+            "missing_block_types": [],
+            "text_chars": 63,
+            "tables": [],
+            "satisfied": true
+          },
+          "actual_level": "L3"
+        }
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "msg",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "mbox",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L3",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "ics",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "vcf",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "ttf",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "otf",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "woff",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L3",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "woff2",
+      "declared": true,
+      "declared_level": "L3",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L3",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "exe",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "dll",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "sys",
+      "declared": true,
+      "declared_level": "L2",
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": "L2",
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": []
+    },
+    {
+      "format_id": "3g2",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "3gp",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "aab",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "aac",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "aif",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "aiff",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "amr",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "ape",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "arj",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "azw",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "cab",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "cpl",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "db3",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "djvu",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "dotx",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "ear",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "egg",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "eot",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "flv",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "geojson",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "heif",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "icns",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "ipynb",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "jfif",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "jpe",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "jpeg",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "json5",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "jxl",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "lzh",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "m2ts",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "m4v",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "mid",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "midi",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "mpeg",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "mpg",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "msi",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "ndjson",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "nupkg",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "ocx",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "oga",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "ogv",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "plist",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "potx",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "psv",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "rm",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "rmvb",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "rtf",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "scr",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "shtml",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "sqlite3",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "sub",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "tbz2",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "tgz",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "tif",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "txz",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "vob",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "vsix",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "war",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "wma",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "wmv",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "wv",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "xhtml",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "xltm",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "xltx",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "xsl",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "xslt",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    },
+    {
+      "format_id": "yml",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "no fixture",
+        "measured": null
+      },
+      "warnings": [
+        "README 未声明；EXT_MAP 已接受"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "format_id": "mpegts",
+      "declared": false,
+      "declared_level": null,
+      "actual_level": null,
+      "status": "untested",
+      "fixtures": [],
+      "evidence": {
+        "ok": null,
+        "error_code": null,
+        "missing_deps": [],
+        "missing_metadata": [],
+        "fixture_sha256": null,
+        "expect_level": null,
+        "declared_level": null,
+        "reason": "resolver variant；不计入 174 分母",
+        "measured": null
+      },
+      "warnings": [
+        "扩展名 .ts 在非文本内容时按 MPEG-TS 处理"
+      ]
+    }
+  ],
+  "environment": {
+    "name": "full",
+    "python": "3.14",
+    "platform": "win32",
+    "deps": {
+      "av": true,
+      "beautifulsoup4": true,
+      "brotli": true,
+      "mutagen": true,
+      "odfpy": true,
+      "olefile": true,
+      "pillow": true,
+      "pillow-heif": true,
+      "py7zr": true,
+      "pyarrow": true,
+      "pymupdf": true,
+      "python-docx": true,
+      "python-pptx": true,
+      "pyyaml": true,
+      "rarfile": true,
+      "striprtf": true,
+      "xlrd": true
+    }
+  },
+  "inputs_sha256": "015098f69e135caa0d6cd4ce4518b859a403b565f57376a0a9aaa4f229b09515",
+  "checked_at": "2026-11-22T11:33:51+00:00",
+  "tool_version": "1.3.4",
+  "commit": "d8354af",
+  "self_sha256": "99f5b02f2bae37c84a164b35b00122718f1edd4ce944e15b7f6bd664a59d01fc"
+}

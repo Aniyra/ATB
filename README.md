@@ -65,6 +65,8 @@ python main.py read "D:\docs\报告.pdf" --md
 > 内置 14 个 MCP 工具：任意文件读取、视频抽帧 / 分镜 / 局部放大、文本搜索、批量读取、目录扫描、
 > 额度查询、历史对话压缩、UI 精准编辑（实验性）。零额外 MCP 依赖，纯 stdio + JSON-RPC 2.0。
 
+面向 Agent 的调用指南（何时用哪个工具、预算怎么控、哪些事不要做）：[skills/atb/SKILL.md](skills/atb/SKILL.md)。
+
 ---
 
 ## 为什么需要 ATB
@@ -128,6 +130,21 @@ ATB 的做法：**统一探测 → 统一解析 → 统一 Document schema → �
 ---
 
 ## 环境要求
+
+<!-- MATRIX:START -->
+### 格式矩阵摘要（自动生成，禁止手改）
+
+- 分母：107 declared + 67 undeclared = 174；另有 1 个 resolver 变体 `mpegts`（不计入分母）。
+- 完整 174 行：[docs/MATRIX.md](docs/MATRIX.md)
+- matrix_digest: `e9e57211bffc76cf525441720ce776d88915d56b4025f81cebd67e1c9f997525`
+
+| 环境 | pass | degraded | fail | untested |
+|---|---|---|---|---|
+| full | 20 | 0 | 0 | 154 |
+| minimal | 13 | 7 | 0 | 154 |
+
+> 音频/图片的 L3 由 `heading` / `kv` / `image` 块满足，与文档类 L3 语义不同。
+<!-- MATRIX:END -->
 
 - **Python 3.10+**（开发验证环境为 3.14）
 - **Windows / Linux / macOS**

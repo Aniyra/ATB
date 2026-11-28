@@ -31,7 +31,7 @@ import time
 import traceback
 
 import config
-from atb import dispatch, history, output, quota, reports, ui
+from atb import dispatch, history, matrix, output, quota, reports, ui
 from atb.errors import (ERRORS, AtbError, all_errors, list_categories, log_error,
                         lookup, match_category, normalize_code, search_errors)
 from atb.mcp import format_matrix, main as mcp_main
@@ -208,8 +208,18 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--json", action="store_true")
     sp.add_argument("--no-detail", action="store_true")
 
-    sp = sub.add_parser("formats", help="列出支持的格式")
+    sp = sub.add_parser("formats", help="列出支持的格式；--matrix 生成格式矩阵")
     sp.add_argument("--json", action="store_true")
+    sp.add_argument("--matrix", action="store_true",
+                    help="逐格式实跑并写入 docs/matrix.<env>.json（必须配合 --env）")
+    sp.add_argument("--env", choices=("full", "minimal"),
+                    help="写入矩阵时必填；--check 省略时自动检测当前环境")
+    sp.add_argument("--check", action="store_true",
+                    help="校验两个 committed 矩阵与文档；省略 --env 时自动检测当前环境。"
+                         "仅当当前环境指纹（python/platform/deps）与 committed 一致时"
+                         "才做 fresh build 对比；否则只做结构与 provenance 校验")
+    sp.add_argument("--write-docs", action="store_true", dest="write_docs",
+                    help="根据两个 committed 矩阵生成 docs/MATRIX.md 与 README 摘要块")
 
     sp = sub.add_parser("doctor", help="环境自检")
     sp.add_argument("--json", action="store_true")
@@ -526,20 +536,88 @@ def cmd_scan(a) -> int:
 
 
 def cmd_formats(a) -> int:
-    matrix = format_matrix()
+    if (getattr(a, "matrix", False) or getattr(a, "check", False)
+            or getattr(a, "write_docs", False)):
+        return _cmd_formats_matrix(a)
+    listing = format_matrix()
     if a.json:
-        print(json.dumps(matrix, ensure_ascii=False, indent=2))
+        print(json.dumps(listing, ensure_ascii=False, indent=2))
         return 0
     print(ui.banner())
     rows = []
-    for fmt, info in matrix["formats"].items():
+    for fmt, info in listing["formats"].items():
         exts = info["extensions"]
         shown = ", ".join(exts[:14]) + ("…" if len(exts) > 14 else "")
         rows.append([fmt, info["reader"], len(exts), shown])
     print(ui.table(["格式", "解析器", "扩展名数", "常见扩展名"], rows))
     print()
-    ui.info(f"共 {len(matrix['formats'])} 类格式、{matrix['total_extensions']} 个扩展名；"
-            f"ZIP 容器自动细分：{', '.join(matrix['zip_family'])}")
+    ui.info(f"共 {len(listing['formats'])} 类格式、{listing['total_extensions']} 个扩展名；"
+            f"ZIP 容器自动细分：{', '.join(listing['zip_family'])}")
+    return 0
+
+
+def _cmd_formats_matrix(a) -> int:
+    if getattr(a, "write_docs", False):
+        try:
+            md_path, _readme = matrix.write_docs()
+        except matrix.MatrixInputError as e:
+            print(f"错误：{e}")
+            return 1
+        print(f"已写入 {os.path.relpath(md_path, config.BASE_DIR)} 与 README 矩阵摘要块")
+        return 0
+
+    checking = bool(getattr(a, "check", False))
+    env = getattr(a, "env", None)
+    if checking:
+        detected = matrix.detect_env_name()
+        if env is None:
+            env = detected
+            print(f"[i] 自动检测环境：{env}")
+        elif env != detected:
+            print(f"错误：--env {env} 与当前环境不匹配（检测为 {detected}）")
+            return 2
+    elif not env:
+        print("错误：--matrix 写入必须指定 --env full|minimal")
+        return 2
+
+    if checking:
+        try:
+            errors = matrix.check_matrix(env)
+        except matrix.MatrixInputError as e:
+            print(f"错误：{e}")
+            return 1
+        if a.json:
+            print(json.dumps({"ok": not errors, "env": env, "errors": errors},
+                             ensure_ascii=False, indent=2))
+        elif errors:
+            print(ui.banner())
+            print(f"格式矩阵校验失败（{len(errors)} 项）：")
+            for err in errors:
+                print(f"  - {err}")
+        else:
+            print(ui.banner())
+            ui.info(f"格式矩阵校验通过（当前环境 {env}）："
+                    f"两个 committed 文件均结构有效")
+        return 0 if not errors else 1
+
+    try:
+        data = matrix.write_matrix(env)
+    except matrix.MatrixInputError as e:
+        print(f"错误：{e}")
+        return 1
+    if a.json:
+        print(json.dumps(data, ensure_ascii=False, indent=2))
+        return 0
+    print(ui.banner())
+    rows = [[r["format_id"], "是" if r["declared"] else "否",
+             r["declared_level"] or "-", r["status"],
+             ", ".join(r["fixtures"]) or "—"]
+            for r in data["formats"]]
+    print(ui.table(["format_id", "声明", "声明等级", "实跑状态", "fixture"], rows))
+    print()
+    ui.info(f"共 {data['denominator']['total']} 条格式 + "
+            f"{data['denominator']['variants']} 个 resolver 变体；"
+            f"已写入 {os.path.relpath(matrix.matrix_path(env), config.BASE_DIR)}")
     return 0
 
 

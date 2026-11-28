@@ -1,0 +1,1302 @@
+{
+  "schema_version": 2,
+  "readme": {
+    "path": "README.md",
+    "format_table_sha256": "9c0cf4164f7899390a52f6e27c27b0c47adebe9765d5a39ab6cced4352e95da3",
+    "format_table_text": "| 类别 | 格式 | 解析深度 |\n|---|---|---|\n| 文档 | `pdf` | 元数据、目录、逐页正文、表格、图片计数、加密检测 |\n| Office | `docx` `docm` `xlsx` `xlsm` `pptx` `pptm` | 标题/段落/表格/工作表/幻灯片/备注 |\n| OpenDocument | `odt` `ods` `odp` | 段落、标题、表格 |\n| 旧版 Office | `doc` `xls` `ppt` `wps` `et` `dps` | OLE 容器字符串提取（建议先转换） |\n| 文本 | `txt` `md` `rst` `log` `ini` `cfg` `properties` 等 | 编码探测（UTF-8/GBK/GB18030/Big5…）、Markdown 结构还原 |\n| 源码 | 60+ 扩展名（py/js/ts/java/go/rs/c/cpp/cs/sql/sh/ps1…） | 语言标注、代码块输出 |\n| 网页 | `html` `htm` `xml` `svg` `rss` `atom` | 标题、段落、链接数、表格、正文抽取 |\n| 结构化数据 | `json` `jsonl` `yaml` `toml` `csv` `tsv` | 结构摘要、字段名、表格化、行数统计 |\n| 数据库 | `sqlite` `db` | 表清单、字段类型、行数、采样数据 |\n| 列式数据 | `parquet` `arrow` `feather` | Schema、行组、压缩方式、采样 |\n| 表格 | `xlsx` `xls` `csv` | 逐工作表/逐行输出，支持 `--sheet` |\n| 电子书 | `epub` `mobi` `azw3` `fb2` `cbz` `cbr` | EPUB 按 spine 顺序逐章抽取；MOBI 头部元数据 |\n| 图片 | `png` `jpg` `webp` `gif` `tiff` `bmp` `heic` `avif` `psd` `ico` | 尺寸、模式、EXIF、帧数；可选 OCR |\n| 音视频 | `mp3` `flac` `wav` `m4a` `ogg` `opus` · `mp4` `mkv` `avi` `mov` `webm` | 时长、码率、采样率、标签；有 ffprobe 时输出完整流信息 |\n| 视频理解 | `mp4` `mkv` `avi` `mov` `webm` | **逐帧抽帧 + 时间轴 + MCP 图片回传**，让视觉模型真正看到画面；可导出音轨 |\n| 视频分镜 | `mp4` `mkv` `avi` `mov` `webm` | **一张宫格图看全片**：编号 + 时间码 + 音频包络，按剪辑密度分格，格内取最清晰帧 |\n| 压缩包 | `zip` `7z` `rar` `tar` `gz` `bz2` `xz` `jar` `apk` `whl` `iso` | 条目清单、压缩率、加密检测、`--member` 读取内部文本；`iso` 解析 ISO9660 目录 |\n| 字幕 | `srt` `vtt` `ass` `ssa` `lrc` | 逐条字幕 + 时间轴 |\n| 邮件 | `eml` `msg` `mbox` | 主题/收发人/正文/附件清单；mbox 逐封展开（默认前 20 封） |\n| 日历联系人 | `ics` `vcf` | 事件/联系人字段 |\n| 字体 | `ttf` `otf` `woff` `woff2` | name 表：字体族、子族、版本（WOFF2 需 `brotli`） |\n| 可执行 | `exe` `dll` `sys` | PE 头：架构、节区、时间戳 |\n| 未知二进制 | 任意 | 十六进制头、熵值、可打印字符串、格式线索 |\n> 完整矩阵：`python main.py formats --json`\n---",
+    "format_table_lines": "102-124"
+  },
+  "format_id_semantics": {
+    "empty_means": "无具体格式条目（仅被宽口径声明覆盖），不是解析失败",
+    "alias_warning": "仅粗粒度声明（<分组>），无具体格式条目"
+  },
+  "claimed_count": 107,
+  "claimed": {
+    "pdf": {
+      "format_id": "pdf",
+      "rows": [
+        "文档"
+      ],
+      "line": 102,
+      "claim_complete": true
+    },
+    "docx": {
+      "format_id": "docx",
+      "rows": [
+        "Office"
+      ],
+      "line": 103,
+      "claim_complete": true
+    },
+    "docm": {
+      "format_id": "docm",
+      "rows": [
+        "Office"
+      ],
+      "line": 103,
+      "claim_complete": true
+    },
+    "xlsx": {
+      "format_id": "xlsx",
+      "rows": [
+        "Office",
+        "表格"
+      ],
+      "line": 103,
+      "claim_complete": true
+    },
+    "xlsm": {
+      "format_id": "xlsm",
+      "rows": [
+        "Office"
+      ],
+      "line": 103,
+      "claim_complete": true
+    },
+    "pptx": {
+      "format_id": "pptx",
+      "rows": [
+        "Office"
+      ],
+      "line": 103,
+      "claim_complete": true
+    },
+    "pptm": {
+      "format_id": "pptm",
+      "rows": [
+        "Office"
+      ],
+      "line": 103,
+      "claim_complete": true
+    },
+    "odt": {
+      "format_id": "odt",
+      "rows": [
+        "OpenDocument"
+      ],
+      "line": 104,
+      "claim_complete": true
+    },
+    "ods": {
+      "format_id": "ods",
+      "rows": [
+        "OpenDocument"
+      ],
+      "line": 104,
+      "claim_complete": true
+    },
+    "odp": {
+      "format_id": "odp",
+      "rows": [
+        "OpenDocument"
+      ],
+      "line": 104,
+      "claim_complete": true
+    },
+    "doc": {
+      "format_id": "doc",
+      "rows": [
+        "旧版 Office"
+      ],
+      "line": 105,
+      "claim_complete": true
+    },
+    "xls": {
+      "format_id": "xls",
+      "rows": [
+        "旧版 Office",
+        "表格"
+      ],
+      "line": 105,
+      "claim_complete": true
+    },
+    "ppt": {
+      "format_id": "ppt",
+      "rows": [
+        "旧版 Office"
+      ],
+      "line": 105,
+      "claim_complete": true
+    },
+    "wps": {
+      "format_id": "wps",
+      "rows": [
+        "旧版 Office"
+      ],
+      "line": 105,
+      "claim_complete": true
+    },
+    "et": {
+      "format_id": "et",
+      "rows": [
+        "旧版 Office"
+      ],
+      "line": 105,
+      "claim_complete": true
+    },
+    "dps": {
+      "format_id": "dps",
+      "rows": [
+        "旧版 Office"
+      ],
+      "line": 105,
+      "claim_complete": true
+    },
+    "txt": {
+      "format_id": "txt",
+      "rows": [
+        "文本"
+      ],
+      "line": 106,
+      "claim_complete": false
+    },
+    "md": {
+      "format_id": "md",
+      "rows": [
+        "文本"
+      ],
+      "line": 106,
+      "claim_complete": false
+    },
+    "rst": {
+      "format_id": "rst",
+      "rows": [
+        "文本"
+      ],
+      "line": 106,
+      "claim_complete": false
+    },
+    "log": {
+      "format_id": "log",
+      "rows": [
+        "文本"
+      ],
+      "line": 106,
+      "claim_complete": false
+    },
+    "ini": {
+      "format_id": "ini",
+      "rows": [
+        "文本"
+      ],
+      "line": 106,
+      "claim_complete": false
+    },
+    "cfg": {
+      "format_id": "cfg",
+      "rows": [
+        "文本"
+      ],
+      "line": 106,
+      "claim_complete": false
+    },
+    "properties": {
+      "format_id": "properties",
+      "rows": [
+        "文本"
+      ],
+      "line": 106,
+      "claim_complete": false
+    },
+    "py": {
+      "format_id": "py",
+      "rows": [
+        "源码"
+      ],
+      "line": 107,
+      "claim_complete": false
+    },
+    "js": {
+      "format_id": "js",
+      "rows": [
+        "源码"
+      ],
+      "line": 107,
+      "claim_complete": false
+    },
+    "ts": {
+      "format_id": "typescript",
+      "rows": [
+        "源码"
+      ],
+      "line": 107,
+      "claim_complete": false
+    },
+    "java": {
+      "format_id": "java",
+      "rows": [
+        "源码"
+      ],
+      "line": 107,
+      "claim_complete": false
+    },
+    "go": {
+      "format_id": "go",
+      "rows": [
+        "源码"
+      ],
+      "line": 107,
+      "claim_complete": false
+    },
+    "rs": {
+      "format_id": "rs",
+      "rows": [
+        "源码"
+      ],
+      "line": 107,
+      "claim_complete": false
+    },
+    "c": {
+      "format_id": "c",
+      "rows": [
+        "源码"
+      ],
+      "line": 107,
+      "claim_complete": false
+    },
+    "cpp": {
+      "format_id": "cpp",
+      "rows": [
+        "源码"
+      ],
+      "line": 107,
+      "claim_complete": false
+    },
+    "cs": {
+      "format_id": "cs",
+      "rows": [
+        "源码"
+      ],
+      "line": 107,
+      "claim_complete": false
+    },
+    "sql": {
+      "format_id": "sql",
+      "rows": [
+        "源码"
+      ],
+      "line": 107,
+      "claim_complete": false
+    },
+    "sh": {
+      "format_id": "sh",
+      "rows": [
+        "源码"
+      ],
+      "line": 107,
+      "claim_complete": false
+    },
+    "ps1": {
+      "format_id": "ps1",
+      "rows": [
+        "源码"
+      ],
+      "line": 107,
+      "claim_complete": false
+    },
+    "html": {
+      "format_id": "html",
+      "rows": [
+        "网页"
+      ],
+      "line": 108,
+      "claim_complete": true
+    },
+    "htm": {
+      "format_id": "htm",
+      "rows": [
+        "网页"
+      ],
+      "line": 108,
+      "claim_complete": true
+    },
+    "xml": {
+      "format_id": "xml",
+      "rows": [
+        "网页"
+      ],
+      "line": 108,
+      "claim_complete": true
+    },
+    "svg": {
+      "format_id": "svg",
+      "rows": [
+        "网页"
+      ],
+      "line": 108,
+      "claim_complete": true
+    },
+    "rss": {
+      "format_id": "rss",
+      "rows": [
+        "网页"
+      ],
+      "line": 108,
+      "claim_complete": true
+    },
+    "atom": {
+      "format_id": "atom",
+      "rows": [
+        "网页"
+      ],
+      "line": 108,
+      "claim_complete": true
+    },
+    "json": {
+      "format_id": "json",
+      "rows": [
+        "结构化数据"
+      ],
+      "line": 109,
+      "claim_complete": true
+    },
+    "jsonl": {
+      "format_id": "jsonl",
+      "rows": [
+        "结构化数据"
+      ],
+      "line": 109,
+      "claim_complete": true
+    },
+    "yaml": {
+      "format_id": "yaml",
+      "rows": [
+        "结构化数据"
+      ],
+      "line": 109,
+      "claim_complete": true
+    },
+    "toml": {
+      "format_id": "toml",
+      "rows": [
+        "结构化数据"
+      ],
+      "line": 109,
+      "claim_complete": true
+    },
+    "csv": {
+      "format_id": "csv",
+      "rows": [
+        "结构化数据",
+        "表格"
+      ],
+      "line": 109,
+      "claim_complete": true
+    },
+    "tsv": {
+      "format_id": "tsv",
+      "rows": [
+        "结构化数据"
+      ],
+      "line": 109,
+      "claim_complete": true
+    },
+    "sqlite": {
+      "format_id": "sqlite",
+      "rows": [
+        "数据库"
+      ],
+      "line": 110,
+      "claim_complete": true
+    },
+    "db": {
+      "format_id": "db",
+      "rows": [
+        "数据库"
+      ],
+      "line": 110,
+      "claim_complete": true
+    },
+    "parquet": {
+      "format_id": "parquet",
+      "rows": [
+        "列式数据"
+      ],
+      "line": 111,
+      "claim_complete": true
+    },
+    "arrow": {
+      "format_id": "arrow",
+      "rows": [
+        "列式数据"
+      ],
+      "line": 111,
+      "claim_complete": true
+    },
+    "feather": {
+      "format_id": "feather",
+      "rows": [
+        "列式数据"
+      ],
+      "line": 111,
+      "claim_complete": true
+    },
+    "epub": {
+      "format_id": "epub",
+      "rows": [
+        "电子书"
+      ],
+      "line": 113,
+      "claim_complete": true
+    },
+    "mobi": {
+      "format_id": "mobi",
+      "rows": [
+        "电子书"
+      ],
+      "line": 113,
+      "claim_complete": true
+    },
+    "azw3": {
+      "format_id": "azw3",
+      "rows": [
+        "电子书"
+      ],
+      "line": 113,
+      "claim_complete": true
+    },
+    "fb2": {
+      "format_id": "fb2",
+      "rows": [
+        "电子书"
+      ],
+      "line": 113,
+      "claim_complete": true
+    },
+    "cbz": {
+      "format_id": "cbz",
+      "rows": [
+        "电子书"
+      ],
+      "line": 113,
+      "claim_complete": true
+    },
+    "cbr": {
+      "format_id": "cbr",
+      "rows": [
+        "电子书"
+      ],
+      "line": 113,
+      "claim_complete": true
+    },
+    "png": {
+      "format_id": "png",
+      "rows": [
+        "图片"
+      ],
+      "line": 114,
+      "claim_complete": true
+    },
+    "jpg": {
+      "format_id": "jpg",
+      "rows": [
+        "图片"
+      ],
+      "line": 114,
+      "claim_complete": true
+    },
+    "webp": {
+      "format_id": "webp",
+      "rows": [
+        "图片"
+      ],
+      "line": 114,
+      "claim_complete": true
+    },
+    "gif": {
+      "format_id": "gif",
+      "rows": [
+        "图片"
+      ],
+      "line": 114,
+      "claim_complete": true
+    },
+    "tiff": {
+      "format_id": "tiff",
+      "rows": [
+        "图片"
+      ],
+      "line": 114,
+      "claim_complete": true
+    },
+    "bmp": {
+      "format_id": "bmp",
+      "rows": [
+        "图片"
+      ],
+      "line": 114,
+      "claim_complete": true
+    },
+    "heic": {
+      "format_id": "heic",
+      "rows": [
+        "图片"
+      ],
+      "line": 114,
+      "claim_complete": true
+    },
+    "avif": {
+      "format_id": "avif",
+      "rows": [
+        "图片"
+      ],
+      "line": 114,
+      "claim_complete": true
+    },
+    "psd": {
+      "format_id": "psd",
+      "rows": [
+        "图片"
+      ],
+      "line": 114,
+      "claim_complete": true
+    },
+    "ico": {
+      "format_id": "ico",
+      "rows": [
+        "图片"
+      ],
+      "line": 114,
+      "claim_complete": true
+    },
+    "mp3": {
+      "format_id": "mp3",
+      "rows": [
+        "音视频"
+      ],
+      "line": 115,
+      "claim_complete": true
+    },
+    "flac": {
+      "format_id": "flac",
+      "rows": [
+        "音视频"
+      ],
+      "line": 115,
+      "claim_complete": true
+    },
+    "wav": {
+      "format_id": "wav",
+      "rows": [
+        "音视频"
+      ],
+      "line": 115,
+      "claim_complete": true
+    },
+    "m4a": {
+      "format_id": "m4a",
+      "rows": [
+        "音视频"
+      ],
+      "line": 115,
+      "claim_complete": true
+    },
+    "ogg": {
+      "format_id": "ogg",
+      "rows": [
+        "音视频"
+      ],
+      "line": 115,
+      "claim_complete": true
+    },
+    "opus": {
+      "format_id": "opus",
+      "rows": [
+        "音视频"
+      ],
+      "line": 115,
+      "claim_complete": true
+    },
+    "mp4": {
+      "format_id": "mp4",
+      "rows": [
+        "音视频",
+        "视频理解",
+        "视频分镜"
+      ],
+      "line": 115,
+      "claim_complete": true
+    },
+    "mkv": {
+      "format_id": "mkv",
+      "rows": [
+        "音视频",
+        "视频理解",
+        "视频分镜"
+      ],
+      "line": 115,
+      "claim_complete": true
+    },
+    "avi": {
+      "format_id": "avi",
+      "rows": [
+        "音视频",
+        "视频理解",
+        "视频分镜"
+      ],
+      "line": 115,
+      "claim_complete": true
+    },
+    "mov": {
+      "format_id": "mov",
+      "rows": [
+        "音视频",
+        "视频理解",
+        "视频分镜"
+      ],
+      "line": 115,
+      "claim_complete": true
+    },
+    "webm": {
+      "format_id": "webm",
+      "rows": [
+        "音视频",
+        "视频理解",
+        "视频分镜"
+      ],
+      "line": 115,
+      "claim_complete": true
+    },
+    "zip": {
+      "format_id": "zip",
+      "rows": [
+        "压缩包"
+      ],
+      "line": 118,
+      "claim_complete": true
+    },
+    "7z": {
+      "format_id": "7z",
+      "rows": [
+        "压缩包"
+      ],
+      "line": 118,
+      "claim_complete": true
+    },
+    "rar": {
+      "format_id": "rar",
+      "rows": [
+        "压缩包"
+      ],
+      "line": 118,
+      "claim_complete": true
+    },
+    "tar": {
+      "format_id": "tar",
+      "rows": [
+        "压缩包"
+      ],
+      "line": 118,
+      "claim_complete": true
+    },
+    "gz": {
+      "format_id": "gz",
+      "rows": [
+        "压缩包"
+      ],
+      "line": 118,
+      "claim_complete": true
+    },
+    "bz2": {
+      "format_id": "bz2",
+      "rows": [
+        "压缩包"
+      ],
+      "line": 118,
+      "claim_complete": true
+    },
+    "xz": {
+      "format_id": "xz",
+      "rows": [
+        "压缩包"
+      ],
+      "line": 118,
+      "claim_complete": true
+    },
+    "jar": {
+      "format_id": "jar",
+      "rows": [
+        "压缩包"
+      ],
+      "line": 118,
+      "claim_complete": true
+    },
+    "apk": {
+      "format_id": "apk",
+      "rows": [
+        "压缩包"
+      ],
+      "line": 118,
+      "claim_complete": true
+    },
+    "whl": {
+      "format_id": "whl",
+      "rows": [
+        "压缩包"
+      ],
+      "line": 118,
+      "claim_complete": true
+    },
+    "iso": {
+      "format_id": "iso",
+      "rows": [
+        "压缩包"
+      ],
+      "line": 118,
+      "claim_complete": true
+    },
+    "srt": {
+      "format_id": "srt",
+      "rows": [
+        "字幕"
+      ],
+      "line": 119,
+      "claim_complete": true
+    },
+    "vtt": {
+      "format_id": "vtt",
+      "rows": [
+        "字幕"
+      ],
+      "line": 119,
+      "claim_complete": true
+    },
+    "ass": {
+      "format_id": "ass",
+      "rows": [
+        "字幕"
+      ],
+      "line": 119,
+      "claim_complete": true
+    },
+    "ssa": {
+      "format_id": "ssa",
+      "rows": [
+        "字幕"
+      ],
+      "line": 119,
+      "claim_complete": true
+    },
+    "lrc": {
+      "format_id": "lrc",
+      "rows": [
+        "字幕"
+      ],
+      "line": 119,
+      "claim_complete": true
+    },
+    "eml": {
+      "format_id": "eml",
+      "rows": [
+        "邮件"
+      ],
+      "line": 120,
+      "claim_complete": true
+    },
+    "msg": {
+      "format_id": "msg",
+      "rows": [
+        "邮件"
+      ],
+      "line": 120,
+      "claim_complete": true
+    },
+    "mbox": {
+      "format_id": "mbox",
+      "rows": [
+        "邮件"
+      ],
+      "line": 120,
+      "claim_complete": true
+    },
+    "ics": {
+      "format_id": "ics",
+      "rows": [
+        "日历联系人"
+      ],
+      "line": 121,
+      "claim_complete": true
+    },
+    "vcf": {
+      "format_id": "vcf",
+      "rows": [
+        "日历联系人"
+      ],
+      "line": 121,
+      "claim_complete": true
+    },
+    "ttf": {
+      "format_id": "ttf",
+      "rows": [
+        "字体"
+      ],
+      "line": 122,
+      "claim_complete": true
+    },
+    "otf": {
+      "format_id": "otf",
+      "rows": [
+        "字体"
+      ],
+      "line": 122,
+      "claim_complete": true
+    },
+    "woff": {
+      "format_id": "woff",
+      "rows": [
+        "字体"
+      ],
+      "line": 122,
+      "claim_complete": true
+    },
+    "woff2": {
+      "format_id": "woff2",
+      "rows": [
+        "字体"
+      ],
+      "line": 122,
+      "claim_complete": true
+    },
+    "exe": {
+      "format_id": "exe",
+      "rows": [
+        "可执行"
+      ],
+      "line": 123,
+      "claim_complete": true
+    },
+    "dll": {
+      "format_id": "dll",
+      "rows": [
+        "可执行"
+      ],
+      "line": 123,
+      "claim_complete": true
+    },
+    "sys": {
+      "format_id": "sys",
+      "rows": [
+        "可执行"
+      ],
+      "line": 123,
+      "claim_complete": true
+    }
+  },
+  "undeclared_count": 67,
+  "undeclared": {
+    "3g2": "video",
+    "3gp": "video",
+    "aab": "archive",
+    "aac": "audio",
+    "aif": "audio",
+    "aiff": "audio",
+    "amr": "audio",
+    "ape": "audio",
+    "arj": "archive",
+    "azw": "ebook",
+    "cab": "archive",
+    "cpl": "pe",
+    "db3": "data",
+    "djvu": "ebook",
+    "dotx": "office",
+    "ear": "archive",
+    "egg": "archive",
+    "eot": "font",
+    "flv": "video",
+    "geojson": "data",
+    "heif": "image",
+    "icns": "image",
+    "ipynb": "data",
+    "jfif": "image",
+    "jpe": "image",
+    "jpeg": "image",
+    "json5": "data",
+    "jxl": "image",
+    "lzh": "archive",
+    "m2ts": "video",
+    "m4v": "video",
+    "mid": "audio",
+    "midi": "audio",
+    "mpeg": "video",
+    "mpg": "video",
+    "msi": "pe",
+    "ndjson": "data",
+    "nupkg": "archive",
+    "ocx": "pe",
+    "oga": "audio",
+    "ogv": "video",
+    "plist": "html",
+    "potx": "office",
+    "psv": "data",
+    "rm": "video",
+    "rmvb": "video",
+    "rtf": "office",
+    "scr": "pe",
+    "shtml": "html",
+    "sqlite3": "data",
+    "sub": "subtitle",
+    "tbz2": "archive",
+    "tgz": "archive",
+    "tif": "image",
+    "txz": "archive",
+    "vob": "video",
+    "vsix": "archive",
+    "war": "archive",
+    "wma": "audio",
+    "wmv": "video",
+    "wv": "audio",
+    "xhtml": "html",
+    "xltm": "office",
+    "xltx": "office",
+    "xsl": "html",
+    "xslt": "html",
+    "yml": "data"
+  },
+  "family_covered_count": 76,
+  "family_covered": {
+    "text": [
+      "conf",
+      "editorconfig",
+      "env",
+      "gitignore",
+      "license",
+      "markdown",
+      "mdx",
+      "readme",
+      "text"
+    ],
+    "code": [
+      "asm",
+      "astro",
+      "bash",
+      "bat",
+      "bib",
+      "cc",
+      "cjs",
+      "cmake",
+      "cmd",
+      "css",
+      "cxx",
+      "dart",
+      "dockerfile",
+      "fish",
+      "gradle",
+      "h",
+      "hh",
+      "hpp",
+      "jsx",
+      "kt",
+      "kts",
+      "less",
+      "lua",
+      "m",
+      "makefile",
+      "mjs",
+      "mk",
+      "mm",
+      "php",
+      "pl",
+      "pm",
+      "proto",
+      "psm1",
+      "pyi",
+      "pyw",
+      "r",
+      "rb",
+      "s",
+      "sass",
+      "scala",
+      "scss",
+      "styl",
+      "sv",
+      "svelte",
+      "swift",
+      "tex",
+      "tsx",
+      "v",
+      "vhd",
+      "vhdl",
+      "vue",
+      "zsh"
+    ],
+    "binary": [
+      "a",
+      "bin",
+      "class",
+      "dat",
+      "dex",
+      "dylib",
+      "elf",
+      "img",
+      "lib",
+      "o",
+      "obj",
+      "pyc",
+      "pyd",
+      "so",
+      "wasm"
+    ]
+  },
+  "ext_map_snapshot": {
+    "3g2": "video",
+    "3gp": "video",
+    "7z": "archive",
+    "a": "binary",
+    "aab": "archive",
+    "aac": "audio",
+    "aif": "audio",
+    "aiff": "audio",
+    "amr": "audio",
+    "ape": "audio",
+    "apk": "archive",
+    "arj": "archive",
+    "arrow": "data",
+    "asm": "code",
+    "ass": "subtitle",
+    "astro": "code",
+    "atom": "html",
+    "avi": "video",
+    "avif": "image",
+    "azw": "ebook",
+    "azw3": "ebook",
+    "bash": "code",
+    "bat": "code",
+    "bib": "code",
+    "bin": "binary",
+    "bmp": "image",
+    "bz2": "archive",
+    "c": "code",
+    "cab": "archive",
+    "cbr": "ebook",
+    "cbz": "ebook",
+    "cc": "code",
+    "cfg": "text",
+    "cjs": "code",
+    "class": "binary",
+    "cmake": "code",
+    "cmd": "code",
+    "conf": "text",
+    "cpl": "pe",
+    "cpp": "code",
+    "cs": "code",
+    "css": "code",
+    "csv": "data",
+    "cxx": "code",
+    "dart": "code",
+    "dat": "binary",
+    "db": "data",
+    "db3": "data",
+    "dex": "binary",
+    "djvu": "ebook",
+    "dll": "pe",
+    "doc": "office",
+    "dockerfile": "code",
+    "docm": "office",
+    "docx": "office",
+    "dotx": "office",
+    "dps": "office",
+    "dylib": "binary",
+    "ear": "archive",
+    "editorconfig": "text",
+    "egg": "archive",
+    "elf": "binary",
+    "eml": "email",
+    "env": "text",
+    "eot": "font",
+    "epub": "ebook",
+    "et": "office",
+    "exe": "pe",
+    "fb2": "ebook",
+    "feather": "data",
+    "fish": "code",
+    "flac": "audio",
+    "flv": "video",
+    "geojson": "data",
+    "gif": "image",
+    "gitignore": "text",
+    "go": "code",
+    "gradle": "code",
+    "gz": "archive",
+    "h": "code",
+    "heic": "image",
+    "heif": "image",
+    "hh": "code",
+    "hpp": "code",
+    "htm": "html",
+    "html": "html",
+    "icns": "image",
+    "ico": "image",
+    "ics": "calendar",
+    "img": "binary",
+    "ini": "text",
+    "ipynb": "data",
+    "iso": "archive",
+    "jar": "archive",
+    "java": "code",
+    "jfif": "image",
+    "jpe": "image",
+    "jpeg": "image",
+    "jpg": "image",
+    "js": "code",
+    "json": "data",
+    "json5": "data",
+    "jsonl": "data",
+    "jsx": "code",
+    "jxl": "image",
+    "kt": "code",
+    "kts": "code",
+    "less": "code",
+    "lib": "binary",
+    "license": "text",
+    "log": "text",
+    "lrc": "subtitle",
+    "lua": "code",
+    "lzh": "archive",
+    "m": "code",
+    "m2ts": "video",
+    "m4a": "audio",
+    "m4v": "video",
+    "makefile": "code",
+    "markdown": "text",
+    "mbox": "email",
+    "md": "text",
+    "mdx": "text",
+    "mid": "audio",
+    "midi": "audio",
+    "mjs": "code",
+    "mk": "code",
+    "mkv": "video",
+    "mm": "code",
+    "mobi": "ebook",
+    "mov": "video",
+    "mp3": "audio",
+    "mp4": "video",
+    "mpeg": "video",
+    "mpg": "video",
+    "msg": "email",
+    "msi": "pe",
+    "ndjson": "data",
+    "nupkg": "archive",
+    "o": "binary",
+    "obj": "binary",
+    "ocx": "pe",
+    "odp": "office",
+    "ods": "office",
+    "odt": "office",
+    "oga": "audio",
+    "ogg": "audio",
+    "ogv": "video",
+    "opus": "audio",
+    "otf": "font",
+    "parquet": "data",
+    "pdf": "pdf",
+    "php": "code",
+    "pl": "code",
+    "plist": "html",
+    "pm": "code",
+    "png": "image",
+    "potx": "office",
+    "ppt": "office",
+    "pptm": "office",
+    "pptx": "office",
+    "properties": "text",
+    "proto": "code",
+    "ps1": "code",
+    "psd": "image",
+    "psm1": "code",
+    "psv": "data",
+    "py": "code",
+    "pyc": "binary",
+    "pyd": "binary",
+    "pyi": "code",
+    "pyw": "code",
+    "r": "code",
+    "rar": "archive",
+    "rb": "code",
+    "readme": "text",
+    "rm": "video",
+    "rmvb": "video",
+    "rs": "code",
+    "rss": "html",
+    "rst": "text",
+    "rtf": "office",
+    "s": "code",
+    "sass": "code",
+    "scala": "code",
+    "scr": "pe",
+    "scss": "code",
+    "sh": "code",
+    "shtml": "html",
+    "so": "binary",
+    "sql": "code",
+    "sqlite": "data",
+    "sqlite3": "data",
+    "srt": "subtitle",
+    "ssa": "subtitle",
+    "styl": "code",
+    "sub": "subtitle",
+    "sv": "code",
+    "svelte": "code",
+    "svg": "html",
+    "swift": "code",
+    "sys": "pe",
+    "tar": "archive",
+    "tbz2": "archive",
+    "tex": "code",
+    "text": "text",
+    "tgz": "archive",
+    "tif": "image",
+    "tiff": "image",
+    "toml": "data",
+    "ts": "video",
+    "tsv": "data",
+    "tsx": "code",
+    "ttf": "font",
+    "txt": "text",
+    "txz": "archive",
+    "v": "code",
+    "vcf": "calendar",
+    "vhd": "code",
+    "vhdl": "code",
+    "vob": "video",
+    "vsix": "archive",
+    "vtt": "subtitle",
+    "vue": "code",
+    "war": "archive",
+    "wasm": "binary",
+    "wav": "audio",
+    "webm": "video",
+    "webp": "image",
+    "whl": "archive",
+    "wma": "audio",
+    "wmv": "video",
+    "woff": "font",
+    "woff2": "font",
+    "wps": "office",
+    "wv": "audio",
+    "xhtml": "html",
+    "xls": "office",
+    "xlsm": "office",
+    "xlsx": "office",
+    "xltm": "office",
+    "xltx": "office",
+    "xml": "html",
+    "xsl": "html",
+    "xslt": "html",
+    "xz": "archive",
+    "yaml": "data",
+    "yml": "data",
+    "zip": "archive",
+    "zsh": "code"
+  },
+  "frozen_at": "2026-11-22T10:05:49+00:00",
+  "history": [
+    {
+      "at": "2026-11-22T10:05:49+00:00",
+      "note": "S2b: 冻结格式表块哈希；结果字段移出注册表",
+      "claimed_count": 107,
+      "undeclared_count": 67,
+      "family_covered_count": 76
+    }
+  ]
+}

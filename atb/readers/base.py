@@ -156,6 +156,7 @@ def new_document(path: str, det, reader: str, *, sha: bool = True) -> Document:
     return Document(
         path=os.path.abspath(path),
         format=det.format,
+        format_id=getattr(det, "format_id", "") or "",
         handler=reader,
         mime=det.mime,
         size=size,

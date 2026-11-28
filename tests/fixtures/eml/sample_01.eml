@@ -1,0 +1,10 @@
+From: Alice <alice@example.com>
+To: Bob <bob@example.com>
+Subject: ATB EML Fixture
+Date: Wed, 01 Jan 2020 00:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+First email body paragraph.
+
+Second paragraph.

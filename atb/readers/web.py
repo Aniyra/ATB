@@ -5,6 +5,7 @@ import os
 import re
 import zipfile
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 
 from ..errors import AtbError
 from ..models import Block, Document, ReadOptions
@@ -13,6 +14,104 @@ from .base import (BaseReader, clean_text, new_document, read_text_file,
 
 _BLOCK_TAGS = ("p", "div", "br", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6",
                "section", "article", "pre", "blockquote")
+
+
+class _FallbackHtmlParser(HTMLParser):
+    """bs4 缺失时的标准库降级解析：title / 标题 / 段落 / 表格 / 链接与图片计数。"""
+
+    _SKIP = {"script", "style", "noscript"}
+    _PARA = {"p", "li", "blockquote", "pre"}
+    _HEAD = {"h1", "h2", "h3", "h4", "h5", "h6"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.title = ""
+        self.links = 0
+        self.images = 0
+        self.headings = []      # [(level, text)]
+        self.paragraphs = []
+        self.tables = []        # [[[cell, ...], ...], ...]
+        self._skip = 0
+        self._in_title = False
+        self._title_parts = []
+        self._heading = None
+        self._heading_parts = []
+        self._para = False
+        self._para_parts = []
+        self._table = None
+        self._row = None
+        self._cell = False
+        self._cell_parts = []
+
+    @staticmethod
+    def _join(parts):
+        return clean_text(" ".join("".join(parts).split()))
+
+    def handle_starttag(self, tag, attrs):
+        tag = tag.lower()
+        if tag in self._SKIP:
+            self._skip += 1
+            return
+        if tag == "title":
+            self._in_title = True
+        elif tag in self._HEAD:
+            self._heading, self._heading_parts = int(tag[1]), []
+        elif tag in self._PARA and not self._para:
+            self._para, self._para_parts = True, []
+        elif tag == "br" and self._para:
+            self._para_parts.append("\n")
+        elif tag == "a":
+            self.links += 1
+        elif tag == "img":
+            self.images += 1
+        elif tag == "table":
+            self._table = []
+        elif tag == "tr" and self._table is not None:
+            self._row = []
+        elif tag in ("td", "th") and self._row is not None:
+            self._cell, self._cell_parts = True, []
+
+    def handle_endtag(self, tag):
+        tag = tag.lower()
+        if tag in self._SKIP:
+            self._skip = max(0, self._skip - 1)
+            return
+        if tag == "title":
+            self._in_title = False
+            self.title = self._join(self._title_parts)
+        elif tag in self._HEAD and self._heading is not None:
+            text = self._join(self._heading_parts)
+            if text:
+                self.headings.append((self._heading, text))
+            self._heading = None
+        elif tag in self._PARA and self._para:
+            text = self._join(self._para_parts)
+            if text:
+                self.paragraphs.append(text)
+            self._para = False
+        elif tag in ("td", "th") and self._cell:
+            self._row.append(self._join(self._cell_parts))
+            self._cell = False
+        elif tag == "tr" and self._row is not None:
+            if self._row:
+                self._table.append(self._row)
+            self._row = None
+        elif tag == "table" and self._table is not None:
+            if self._table:
+                self.tables.append(self._table)
+            self._table = None
+
+    def handle_data(self, data):
+        if self._skip:
+            return
+        if self._in_title:
+            self._title_parts.append(data)
+        if self._heading is not None:
+            self._heading_parts.append(data)
+        if self._para:
+            self._para_parts.append(data)
+        if self._cell:
+            self._cell_parts.append(data)
 
 
 class WebReader(BaseReader):
@@ -47,11 +146,26 @@ class WebReader(BaseReader):
         try:
             from bs4 import BeautifulSoup
         except ImportError:
-            doc.warnings.append("未安装 beautifulsoup4，使用正则粗提取")
-            plain = re.sub(r"<script.*?</script>|<style.*?</style>", " ", text,
-                           flags=re.S | re.I)
-            plain = re.sub(r"<[^>]+>", " ", plain)
-            doc.blocks = [Block("paragraph", clean_text(p)) for p in split_paragraphs(plain)]
+            doc.warnings.append("未安装 beautifulsoup4，使用标准库结构化降级解析")
+            parser = _FallbackHtmlParser()
+            parser.feed(text)
+            parser.close()
+            doc.metadata.update({
+                "title": parser.title,
+                "description": "",
+                "links": parser.links,
+                "images": parser.images,
+                "tables": len(parser.tables),
+                "h1": [t for level, t in parser.headings if level == 1][:10],
+            })
+            if parser.title:
+                doc.blocks.append(Block("heading", parser.title, level=1))
+            for level, title in parser.headings:
+                doc.blocks.append(Block("heading", title, level=level))
+            if parser.paragraphs:
+                doc.blocks.append(Block("paragraph", "\n\n".join(parser.paragraphs)))
+            for i, rows in enumerate(parser.tables[:20], 1):
+                doc.blocks.append(Block("table", "", meta={"index": i, "rows": rows}))
             return doc
 
         soup = BeautifulSoup(text, "lxml" if _has_lxml() else "html.parser")

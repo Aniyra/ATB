@@ -6,6 +6,7 @@ from typing import Optional
 
 from .detect import TEXT_FORMATS, detect, is_sharing_violation
 from .errors import AtbError, log_error
+from .formats_registry import alias_declaration
 from .models import Document, ReadOptions
 from .readers import READER_BY_FORMAT
 from .readers.base import new_document, read_file_guard
@@ -31,7 +32,12 @@ def read_file(path: str, options: Optional[ReadOptions] = None,
             raise AtbError("ATB-E02001", f"{path}（格式 {det.format} 无可用解析器）")
         doc = reader.read(path, det, opts)
         doc.format = det.format
+        doc.format_id = det.format_id or ""
         doc.mime = det.mime
+        if not doc.format_id:
+            label = alias_declaration(det.ext)
+            if label:
+                doc.warnings.append(f"仅粗粒度声明（{label}），无具体格式条目")
         if det.subtype and det.subtype != det.format:
             doc.metadata.setdefault("subtype", det.subtype)
         if "扩展名" in det.evidence and "以内容为准" in det.evidence:
@@ -78,6 +84,7 @@ def file_info(path: str) -> dict:
         "ok": True,
         "path": doc.path,
         "format": det.format,
+        "format_id": det.format_id or "",
         "subtype": det.subtype,
         "mime": det.mime,
         "confidence": det.confidence,

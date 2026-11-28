@@ -1,0 +1,13 @@
+{
+  "level": "L3",
+  "min_metadata_keys": [
+    "sheets"
+  ],
+  "block_types": [
+    "table"
+  ],
+  "min_text_chars": 1,
+  "min_table_rows": 2,
+  "min_table_columns": 2,
+  "fixture_sha256": "5d4195a43d27bc1f0c7aee5c7f433fc9a69a4f3921758b19bed56c05780e088c"
+}

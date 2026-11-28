@@ -1,0 +1,15 @@
+{
+  "level": "L2",
+  "min_metadata_keys": [
+    "subject"
+  ],
+  "block_types": [
+    "heading",
+    "kv",
+    "paragraph"
+  ],
+  "min_text_chars": 1,
+  "min_table_rows": 1,
+  "min_table_columns": 2,
+  "fixture_sha256": "27116ade12e717bd3bc3c0149f5d54ea771e4e4b92d570139eaac2047c633dfd"
+}

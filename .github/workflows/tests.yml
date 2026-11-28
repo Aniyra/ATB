@@ -12,13 +12,14 @@ permissions:
 
 jobs:
   test:
-    name: ${{ matrix.os }} · py${{ matrix.python }}
+    name: ${{ matrix.os }} · py${{ matrix.python }} · ${{ matrix.env }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        python: ["3.12"]
+        python: ["3.14"]
+        env: [full, minimal]
     steps:
       - uses: actions/checkout@v4
 
@@ -27,10 +28,23 @@ jobs:
           python-version: ${{ matrix.python }}
           cache: pip
 
-      - name: Install dependencies
+      - name: Install full dependencies
+        if: matrix.env == 'full'
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
+      - name: Install minimal dependencies
+        if: matrix.env == 'minimal'
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-minimal.txt
+
       - name: Run unit tests
-        run: python -m unittest discover -s tests -v
+        run: python -m unittest discover -s tests
+
+      - name: Check format matrix and docs
+        run: python main.py formats --matrix --check
+
+      - name: Check frozen claims baseline
+        run: python tools/freeze_baseline.py --check

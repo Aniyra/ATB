@@ -93,6 +93,7 @@ class Document:
 
     path: str
     format: str = "unknown"
+    format_id: str = ""            # 具体格式 id（如 docx）；format 保留粗粒度族名
     handler: str = ""
     mime: str = "application/octet-stream"
     size: int = 0
@@ -131,6 +132,7 @@ class Document:
             "ok": self.ok,
             "path": self.path,
             "format": self.format,
+            "format_id": self.format_id,
             "handler": self.handler,
             "mime": self.mime,
             "size": self.size,

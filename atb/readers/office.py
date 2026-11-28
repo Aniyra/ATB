@@ -107,8 +107,17 @@ class OfficeReader(BaseReader):
         return doc
 
     def _docx_fallback(self, path, doc, opts):
-        with zipfile.ZipFile(path) as z:
-            xml = z.read("word/document.xml").decode("utf-8", "replace")
+        try:
+            with zipfile.ZipFile(path) as z:
+                xml = z.read("word/document.xml").decode("utf-8", "replace")
+        except KeyError:
+            raise AtbError("ATB-E04001", f"{path}（缺少 word/document.xml）")
+        except zipfile.BadZipFile as e:
+            raise AtbError("ATB-E04001", f"{path} ({e})")
+        try:
+            ET.fromstring(xml)
+        except ET.ParseError as e:
+            raise AtbError("ATB-E04001", f"{path} (XML: {e})")
         paras = re.findall(r"<w:p[ >].*?</w:p>", xml, re.S)
         for p in paras:
             text = "".join(re.findall(r"<w:t[^>]*>(.*?)</w:t>", p, re.S))

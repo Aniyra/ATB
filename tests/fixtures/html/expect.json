@@ -1,0 +1,15 @@
+{
+  "level": "L3",
+  "min_metadata_keys": [
+    "title"
+  ],
+  "block_types": [
+    "heading",
+    "paragraph",
+    "table"
+  ],
+  "min_text_chars": 1,
+  "min_table_rows": 2,
+  "min_table_columns": 2,
+  "fixture_sha256": "0b30ad8648bd0c616f167cd82f94fa1eecdd13caa6f1409be1543616163c45ed"
+}

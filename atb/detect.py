@@ -13,62 +13,11 @@ from dataclasses import dataclass
 from typing import Optional
 
 from .errors import AtbError
+from .formats_registry import extension_map, format_id_for, get as registry_get
 
 # ── 扩展名 → 格式 ────────────────────────────────────────────
-EXT_MAP = {
-    # 纯文本
-    **{e: "text" for e in (
-        "txt", "text", "md", "markdown", "mdx", "rst", "log", "ini", "cfg", "conf",
-        "env", "properties", "gitignore", "editorconfig", "license", "readme",
-    )},
-    # 源码
-    **{e: "code" for e in (
-        "py", "pyw", "pyi", "js", "mjs", "cjs", "ts", "tsx", "jsx", "java", "c", "h",
-        "cc", "cpp", "cxx", "hpp", "hh", "cs", "go", "rs", "rb", "php", "swift", "kt",
-        "kts", "scala", "sh", "bash", "zsh", "fish", "ps1", "psm1", "bat", "cmd", "sql",
-        "lua", "r", "m", "mm", "pl", "pm", "dart", "vue", "svelte", "astro", "css",
-        "scss", "sass", "less", "styl", "gradle", "cmake", "mk", "dockerfile",
-        "makefile", "asm", "s", "v", "sv", "vhd", "vhdl", "tex", "bib", "proto",
-    )},
-    # 网页 / 标记
-    **{e: "html" for e in ("html", "htm", "xhtml", "shtml", "xml", "xsl", "xslt",
-                           "rss", "atom", "svg", "plist")},
-    # 结构化数据
-    **{e: "data" for e in ("json", "jsonl", "ndjson", "json5", "geojson", "yaml",
-                           "yml", "toml", "csv", "tsv", "psv", "sqlite", "sqlite3",
-                           "db", "db3", "parquet", "arrow", "feather", "ipynb")},
-    # Office / OpenDocument
-    **{e: "office" for e in ("docx", "docm", "dotx", "xlsx", "xlsm", "xltx", "xltm",
-                             "pptx", "pptm", "potx", "odt", "ods", "odp", "rtf",
-                             "doc", "xls", "ppt", "wps", "et", "dps")},
-    "pdf": "pdf",
-    # 图片
-    **{e: "image" for e in ("png", "jpg", "jpeg", "jpe", "gif", "bmp", "webp", "tif",
-                            "tiff", "ico", "heic", "heif", "avif", "psd", "icns",
-                            "jfif", "jxl")},
-    # 音频
-    **{e: "audio" for e in ("mp3", "flac", "wav", "m4a", "aac", "ogg", "oga", "opus",
-                            "wma", "aiff", "aif", "ape", "wv", "mid", "midi", "amr")},
-    # 视频
-    **{e: "video" for e in ("mp4", "m4v", "mkv", "avi", "mov", "webm", "flv", "wmv",
-                            "mpg", "mpeg", "ts", "m2ts", "3gp", "3g2", "rmvb", "rm",
-                            "vob", "ogv")},
-    # 压缩包
-    **{e: "archive" for e in ("zip", "tar", "gz", "tgz", "bz2", "tbz2", "xz", "txz",
-                              "7z", "rar", "jar", "war", "ear", "apk", "aab", "whl",
-                              "egg", "nupkg", "vsix", "iso", "cab", "arj", "lzh")},
-    # 电子书
-    **{e: "ebook" for e in ("epub", "mobi", "azw", "azw3", "fb2", "cbz", "cbr", "djvu")},
-    # 字幕 / 邮件 / 日历 / 联系人
-    **{e: "subtitle" for e in ("srt", "vtt", "ass", "ssa", "sub", "lrc")},
-    **{e: "email" for e in ("eml", "msg", "mbox")},
-    **{e: "calendar" for e in ("ics", "vcf")},
-    # 字体 / 可执行 / 其他二进制
-    **{e: "font" for e in ("ttf", "otf", "woff", "woff2", "eot")},
-    **{e: "pe" for e in ("exe", "dll", "sys", "msi", "scr", "cpl", "ocx")},
-    **{e: "binary" for e in ("bin", "dat", "elf", "so", "dylib", "wasm", "class",
-                             "pyc", "pyd", "o", "a", "lib", "obj", "dex", "img")},
-}
+# 单一事实来源：atb/formats_registry.py（107 declared + 67 undeclared + 76 族内别名）
+EXT_MAP = extension_map()
 
 # 格式 → MIME
 FORMAT_MIME = {
@@ -121,11 +70,13 @@ class Detection:
     evidence: str
     ext: str = ""
     subtype: Optional[str] = None   # 例如 zip 家族里的 docx / apk / epub
+    format_id: Optional[str] = None  # 具体格式 id；format 仍为粗粒度族名
 
     def to_dict(self) -> dict:
         return {
             "format": self.format, "mime": self.mime, "confidence": self.confidence,
             "evidence": self.evidence, "ext": self.ext, "subtype": self.subtype,
+            "format_id": self.format_id,
         }
 
 
@@ -330,13 +281,26 @@ def _looks_text(head: bytes) -> bool:
     return bad / max(len(sample), 1) < 0.03
 
 
+def _attach_id(det: Detection, head: bytes, ext: str,
+               forced: Optional[str] = None) -> Detection:
+    """把粗粒度 Detection 补上具体 format_id（只增不改）。"""
+    if forced:
+        det.format_id = forced if registry_get(forced) else format_id_for(ext)
+    else:
+        det.format_id = format_id_for(det.ext or ext, is_text=_looks_text(head),
+                                      subtype=det.subtype)
+    return det
+
+
 def detect(path: str, force_format: Optional[str] = None) -> Detection:
     """探测文件格式。force_format 优先。"""
     ext = _ext_of(path)
     if force_format:
         fmt = force_format.lower().strip()
         mime = EXT_MIME.get(ext) or FORMAT_MIME.get(fmt, "application/octet-stream")
-        return Detection(fmt, mime, 1.0, "forced", ext, fmt if fmt in ZIP_FAMILY else None)
+        det = Detection(fmt, mime, 1.0, "forced", ext,
+                        fmt if fmt in ZIP_FAMILY else None)
+        return _attach_id(det, b"", ext, forced=fmt)
 
     head = _read_head(path)
     magic = _magic(head, path)
@@ -350,16 +314,19 @@ def detect(path: str, force_format: Optional[str] = None) -> Detection:
             magic.evidence += f" (扩展名 {ext} 指向 {ext_fmt}，以内容为准)"
         if not magic.ext:
             magic.ext = ext
-        return magic
+        return _attach_id(magic, head, ext)
 
     if ext_fmt:
         # .ts 既可能是 TypeScript 也可能是 MPEG-TS：内容像文本就按源码处理
         if ext in ("ts", "mts") and _looks_text(head):
-            return Detection("code", "text/plain", 0.75,
-                             "sniff:text (.ts 无视频/传输流特征)", ext)
+            det = Detection("code", "text/plain", 0.75,
+                            "sniff:text (.ts 无视频/传输流特征)", ext)
+            return _attach_id(det, head, ext)
         mime = EXT_MIME.get(ext) or FORMAT_MIME.get(ext_fmt, "application/octet-stream")
-        return Detection(ext_fmt, mime, 0.8, f"extension:.{ext}", ext)
+        det = Detection(ext_fmt, mime, 0.8, f"extension:.{ext}", ext)
+        return _attach_id(det, head, ext)
 
     if _looks_text(head):
-        return Detection("text", "text/plain", 0.5, "sniff:text", ext)
-    return Detection("binary", "application/octet-stream", 0.5, "sniff:binary", ext)
+        return _attach_id(Detection("text", "text/plain", 0.5, "sniff:text", ext), head, ext)
+    return _attach_id(Detection("binary", "application/octet-stream", 0.5,
+                                "sniff:binary", ext), head, ext)

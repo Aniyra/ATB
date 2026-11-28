@@ -1,0 +1,14 @@
+{
+  "level": "L2",
+  "min_metadata_keys": [
+    "duration"
+  ],
+  "block_types": [
+    "heading",
+    "kv"
+  ],
+  "min_text_chars": 1,
+  "min_table_rows": 1,
+  "min_table_columns": 2,
+  "fixture_sha256": "bcc0935fab99b5353ad2bf56f638bcf93ab5236241bdcedb8efce66b38364bd9"
+}

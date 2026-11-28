@@ -1,0 +1,16 @@
+{
+  "level": "L3",
+  "min_metadata_keys": [
+    "duration"
+  ],
+  "block_types": [
+    "heading",
+    "kv",
+    "paragraph",
+    "image"
+  ],
+  "min_text_chars": 1,
+  "min_table_rows": 1,
+  "min_table_columns": 2,
+  "fixture_sha256": "faeba7bd3a381c439a2091e4ac09d027a5c8f1f2f3b868a83beecfa407e33adf"
+}
