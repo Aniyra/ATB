@@ -12,6 +12,7 @@ PDF / Office / 图片 / 音视频 / 压缩包 / 数据库……一个命令、�
   <a href="https://github.com/Aniyra/ATB/releases/latest"><img src="https://img.shields.io/github/v/release/Aniyra/ATB" alt="Latest release"></a>
   <a href="https://github.com/Aniyra/ATB/actions/workflows/tests.yml"><img src="https://github.com/Aniyra/ATB/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
   <img src="https://img.shields.io/badge/MCP-stdio-8A2BE2.svg" alt="MCP stdio">
+  <a href="https://m8ven.ai/mcp/aniyra-atb-1pfxyz?s=readme"><img src="https://m8ven.ai/badge/mcp/aniyra-atb-1pfxyz?v=e70802ed59d48c2622f317e34e435c80" alt="M8ven Score"></a>
 </p>
 
 <p align="center">
