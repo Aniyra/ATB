@@ -11,8 +11,7 @@ Make “supports format X” mechanically verifiable. S1–S5 done; S6 (multi-ag
 - Headroom (declared L2, actual L3): `full` = `yaml jpg mp3 wav eml`; `minimal` = `yaml jpg eml`. Not promoted.
 - Frozen claims block hash: `9c0cf4164f789939...`; `de93b36e...` was the pre-S2b whole-file README hash.
 - Current matrix_digest: `47bc24b3c417d4fe651d7b4c1f9c11c6688a18f2991c362d6f5e8036b978bc17`.
-- v1.4.0: `APP_VERSION` bumped from 1.3.4; both matrices carry `tool_version` = 1.4.0.
-- v1.4.1: `tools/freeze_baseline.py` 显式把 stdout/stderr 切到 UTF-8；Windows 控制台 cp1252 下不再 UnicodeEncodeError。
+- v2.0.0: `APP_VERSION` 1.3.4 → 2.0.0（SemVer Major：两条破坏性行为变更，见 Release 说明）；两个矩阵 `tool_version` 同步。
 
 ## In progress
 - None. S5 contracts are delivered; S6 has not started.

@@ -23,14 +23,6 @@ from atb.formats_registry import extension_map  # noqa: E402
 
 
 def main(argv=None) -> int:
-    # Windows 控制台默认 cp1252 时，打印中文会抛 UnicodeEncodeError 并 exit 1；
-    # 与 atb/mcp.py、atb/ui.py 保持一致，显式切到 UTF-8。
-    try:
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
-
     parser = argparse.ArgumentParser(description="冻结 / 校验 README 格式声明基线")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--check", action="store_true", help="校验，不一致 exit 1")
