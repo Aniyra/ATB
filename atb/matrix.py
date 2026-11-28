@@ -61,11 +61,21 @@ def _git_commit() -> str:
 
 
 def _sha256_file(path: str) -> str:
-    h = hashlib.sha256()
+    """计算文件 sha256；文本文件先做换行归一化（CRLF/CR → LF）。
+
+    不归一化会让同一份提交在 Windows（CRLF 检出）与 Linux（LF 检出）得到不同摘要，
+    `inputs_sha256` 随平台漂移，CI 必然失败。二进制文件按原字节计算。
+    """
     with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1024 * 1024), b""):
-            h.update(chunk)
-    return h.hexdigest()
+        data = f.read()
+    if b"\x00" not in data:
+        try:
+            text = data.decode("utf-8")
+        except UnicodeDecodeError:
+            pass
+        else:
+            data = text.replace("\r\n", "\n").replace("\r", "\n").encode("utf-8")
+    return hashlib.sha256(data).hexdigest()
 
 
 def _module_available(module: str) -> bool:

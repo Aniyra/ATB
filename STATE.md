@@ -10,7 +10,7 @@ Make “supports format X” mechanically verifiable. S1–S5 done; S6 (multi-ag
 - 11 L3 ids without fixtures: `7z db epub gz heic iso mbox mkv tar woff woff2`.
 - Headroom (declared L2, actual L3): `full` = `yaml jpg mp3 wav eml`; `minimal` = `yaml jpg eml`. Not promoted.
 - Frozen claims block hash: `9c0cf4164f789939...`; `de93b36e...` was the pre-S2b whole-file README hash.
-- Current matrix_digest: `e9e57211bffc76cf525441720ce776d88915d56b4025f81cebd67e1c9f997525`.
+- Current matrix_digest: `47bc24b3c417d4fe651d7b4c1f9c11c6688a18f2991c362d6f5e8036b978bc17`.
 
 ## In progress
 - None. S5 contracts are delivered; S6 has not started.
@@ -18,7 +18,9 @@ Make “supports format X” mechanically verifiable. S1–S5 done; S6 (multi-ag
 ## Known issues / risks
 - `minimal` is not zero-optional-deps: stdlib + Pillow + PyYAML. A zero-dep matrix would require regenerating `matrix.minimal.json` and the docs; do not mix the two.
 - `--check` skips the fresh build when the environment fingerprint differs (e.g. Ubuntu vs committed `win32`); structural/provenance/docs checks still run.
-- CI is `[unverified]` locally: Python 3.14 wheel availability, Windows fresh comparison after version drift, Ubuntu structural-only path.
+- CI run 46131307578 (commit `11bef9e`) failed all four jobs at "Run unit tests": `inputs_sha256` was computed over raw bytes, so CRLF working-tree files and LF checkouts produced different digests. Fixed by normalizing line endings in `matrix._sha256_file` and regenerating both matrices (follow-up commit).
+- `11bef9e` reached main before CI completed: the ruleset allows bypass of its 2 required checks. CI is advisory until the ruleset is tightened.
+- Global git user.email is still 15868544067@163.com; only the ATB repo-local identity is clean. History rewrite remains paused.
 - Fixture bytes for `mp3` / `mp4` / `png` / `jpg` depend on PyAV / Pillow; these four generators refuse overwrite unless `--force`.
   `pdf` / `docx` / `xlsx` / `pptx` also depend on library versions but do not yet guard; add a guard in a later pass.
 - `L3_ALLOWED` includes 11 ids without fixtures; they must stay `untested`, not `fail`.

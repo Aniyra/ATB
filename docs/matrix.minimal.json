@@ -4132,9 +4132,9 @@
       "xlrd": false
     }
   },
-  "inputs_sha256": "9461942e94bf8807c65228a692d7cca02823f024fa4d1eadbabc9a64f7cd1a75",
-  "checked_at": "2026-11-22T11:33:57+00:00",
+  "inputs_sha256": "005a1abda23fdfbda359579eb1ab2fae1f09fea64d2f73350b458d858c04c413",
+  "checked_at": "2026-11-28T09:41:48+00:00",
   "tool_version": "1.3.4",
-  "commit": "d8354af",
-  "self_sha256": "b26247cc1b8d169fc6fbc5910d783efc3952875d1a511705d28478e2bef2550c"
+  "commit": "11bef9e",
+  "self_sha256": "fdb7db71015f17206ed7266b025ce3d286554be6b0a6f4ec989c8d64a6c3df69"
 }
