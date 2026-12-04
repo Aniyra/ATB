@@ -137,7 +137,7 @@ ATB 的做法：**统一探测 → 统一解析 → 统一 Document schema → �
 
 - 分母：107 declared + 67 undeclared = 174；另有 1 个 resolver 变体 `mpegts`（不计入分母）。
 - 完整 174 行：[docs/MATRIX.md](docs/MATRIX.md)
-- matrix_digest: `47bc24b3c417d4fe651d7b4c1f9c11c6688a18f2991c362d6f5e8036b978bc17`
+- matrix_digest: `94d1bcdb18fe232eb3efdd2f30a839da00d66d9ac61d9b38c32fbf5189eaed27`
 
 | 环境 | pass | degraded | fail | untested |
 |---|---|---|---|---|

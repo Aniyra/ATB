@@ -4,6 +4,7 @@ import datetime
 import hashlib
 import json
 import re
+import sys
 import zipfile
 from pathlib import Path
 
@@ -42,9 +43,25 @@ def normalize_zip(src: Path, dst: Path) -> None:
             zout.writestr(item, data)
 
 
+def _guard(folder: Path, out: Path) -> None:
+    """样本已存在且与 expect.json 不一致时拒绝覆盖（除非 --force）。"""
+    if "--force" in sys.argv or not out.exists():
+        return
+    expect = folder / "expect.json"
+    if not expect.exists():
+        return
+    expected = json.loads(expect.read_text(encoding="utf-8")).get("fixture_sha256")
+    actual = hashlib.sha256(out.read_bytes()).hexdigest()
+    if expected and expected != actual:
+        raise SystemExit(
+            f"{out} 已存在且 sha256 与 expect.json 不一致；"
+            f"如确认要覆盖，请加 --force")
+
+
 def main() -> None:
     folder = Path(__file__).resolve().parents[1]
     out = folder / "sample_01.xlsx"
+    _guard(folder, out)
     tmp = folder / "_tmp.xlsx"
 
     wb = Workbook()
