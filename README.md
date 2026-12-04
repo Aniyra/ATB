@@ -373,11 +373,11 @@ MCP 工具：`atb_compress_history`。
 
 ### UI 精准编辑（实验性 · 仅 Windows）
 
-> ⚠ 实验性：仅支持 Windows，且需要可选依赖 `uiautomation`；核心文件读取不受影响。
+> ⚠ 仅 Windows，需要可选依赖 `uiautomation`（`pip install uiautomation`）。
+> 未安装时只能枚举子窗口，写操作会明确报错；核心文件读取不受影响。
 
-**为什么只保留「精准编辑」**：桌面级的坐标点击、拖拽、滚动、键鼠注入和启动应用难以审计，
-目标窗口位置一变就可能误操作。这里只保留基于 UI Automation 的语义化操作——
-按元素读取、按文本定位、设置值、选择文本、执行语义动作，**不向系统注入任何键鼠事件**。
+只做基于 UI Automation 的语义化操作：读取元素树、按文本定位、设置值、选择文本、执行动作。
+不提供坐标点击、拖拽、滚动或键鼠注入，因此不会因窗口位置变化而误操作。
 
 ```bat
 python main.py ui available                                      :: 能力检测
@@ -396,7 +396,6 @@ python main.py ui action --app 记事本 --element-id 0.1.4
 | `select` | 通过 TextPattern 选择控件内文本 |
 | `action` | 执行 Invoke / 默认动作 |
 
-已移除：`list` `launch` `click` `scroll` `drag` `type` `key` 等桌面自动化。
 MCP 工具：`atb_ui_edit`。
 
 ### 报告目录与 TTL 清理
