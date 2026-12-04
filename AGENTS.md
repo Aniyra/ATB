@@ -42,6 +42,18 @@ Python 3.10+, standard library + optional dependencies, zero MCP SDK dependency.
 5. Run `python main.py formats --matrix --write-docs`.
 6. Run `python main.py formats --matrix --check`, `python -m unittest discover -s tests`, `python tools/freeze_baseline.py --check`.
 
+## Release replay / renumbering
+Before replaying or renumbering a release, compare the old and new tags:
+
+```bat
+git diff <old-tag> <new-tag> --stat
+```
+
+Only version strings, `README.md`, `STATE.md`, and generated matrix files
+(`docs/MATRIX.md`, `docs/matrix.*.json`) may differ. Any difference under `tools/` or
+`atb/` must be explained line by line before tagging. v2.0.0 silently dropped the v1.4.1
+cp1252 fix (`tools/freeze_baseline.py` stdout/stderr UTF-8 reconfigure) this way.
+
 ## Commands
 - `python main.py formats --matrix --check`
 - `python main.py formats --matrix --write-docs`
