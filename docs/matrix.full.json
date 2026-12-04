@@ -4109,8 +4109,8 @@
     }
   },
   "inputs_sha256": "df9be39ef0666c28799a25e19f0542482346bf0c8ce17b38bfa9dad4457c4a31",
-  "checked_at": "2026-12-04T10:39:45+00:00",
-  "tool_version": "2.0.1",
-  "commit": "a20155c",
+  "checked_at": "2026-12-04T10:55:10+00:00",
+  "tool_version": "2.1.0",
+  "commit": "93f8fb0",
   "self_sha256": "cea28d6d01f3d01e4cf92bcb3d395b75725821bd2e3eade2c0a3062954bd3183"
 }

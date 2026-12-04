@@ -13,6 +13,7 @@ Make “supports format X” mechanically verifiable. S1–S5 done; S6 skeleton 
 - Current matrix_digest: `94d1bcdb18fe232eb3efdd2f30a839da00d66d9ac61d9b38c32fbf5189eaed27`.
 - v2.0.0: `APP_VERSION` 1.3.4 → 2.0.0（SemVer Major：两条破坏性行为变更，见 Release 说明）；两个矩阵 `tool_version` 同步。
 - v2.0.1: `tools/freeze_baseline.py` 显式把 stdout/stderr 切到 UTF-8；Windows 控制台 cp1252 下不再 UnicodeEncodeError。
+- v2.1.0: S6 多 Agent 骨架 + 文件交接协议；fixture 生成器 `--force` 保护；无运行时/格式/MCP 变更。
 
 ## In progress
 - None. S6 骨架（agents/ + tasks/ + tools/agent_check.py）、文件交接协议（report/review 状态机）与首个任务 ATB-fixtures-002 已完成；并行 worker 需人工先建 worktree。
