@@ -4,6 +4,7 @@ name: tests
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 
@@ -48,3 +49,51 @@ jobs:
 
       - name: Check frozen claims baseline
         run: python tools/freeze_baseline.py --check
+
+  package:
+    name: package source archive
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build source archive
+        shell: bash
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            NAME="${GITHUB_REF_NAME#v}"
+          else
+            NAME="${GITHUB_SHA::7}"
+          fi
+          mkdir -p dist
+          git archive --format=zip --prefix="ATB-${NAME}/" \
+            -o "dist/ATB-${NAME}-src.zip" HEAD
+          cd dist
+          sha256sum "ATB-${NAME}-src.zip" > "ATB-${NAME}-src.zip.sha256"
+          echo "ARCHIVE_NAME=${NAME}" >> "$GITHUB_ENV"
+          {
+            echo "### 源码包"
+            echo ""
+            echo '```'
+            cat "ATB-${NAME}-src.zip.sha256"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload per-commit artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ATB-src-${{ env.ARCHIVE_NAME }}
+          path: dist/*
+          retention-days: 90
+
+      - name: Attach to GitHub Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || \
+            gh release create "$GITHUB_REF_NAME" \
+              --title "ATB $GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" dist/*.zip dist/*.sha256 --clobber

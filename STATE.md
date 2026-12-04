@@ -25,6 +25,7 @@ Make “supports format X” mechanically verifiable. S1–S5 done; S6 skeleton 
 - `11bef9e` reached main before CI completed: the ruleset allows bypass of its 2 required checks. CI is advisory until the ruleset is tightened.
 - Global git user.email is still 15868544067@163.com; only the ATB repo-local identity is clean. History rewrite remains paused.
 - Fixture bytes for `pdf` / `docx` / `xlsx` / `pptx` / `mp3` / `mp4` / `png` / `jpg` depend on library versions; all eight generators refuse overwrite unless `--force`.
+- CI 只发布源码包：push 生成 Actions artifact（`ATB-src-<短 SHA>`，90 天），tag 额外附加到 Release；自 1.3.4 起不再发布 exe。
 - `L3_ALLOWED` includes 11 ids without fixtures; they must stay `untested`, not `fail`.
 - `agents/` 角色契约由 `tests/test_agents.py` 与 `tools/agent_check.py` 校验；角色间通信走 `tasks/<id>.report.md` / `tasks/<id>.review.md`；`git worktree` 会写 `.git/`，worktree 必须人工创建。
 - The README frozen table must never be replaced by generated content.

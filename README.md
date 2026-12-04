@@ -16,7 +16,7 @@ PDF / Office / 图片 / 音视频 / 压缩包 / 数据库……一个命令、�
 </p>
 
 <p align="center">
-  <a href="https://github.com/Aniyra/ATB/releases/latest"><b>下载 Windows 单文件 exe</b></a>
+  <a href="https://github.com/Aniyra/ATB/releases/latest"><b>下载源码包</b></a>
   ·
   <a href="#30-秒接入-mcp">MCP 接入</a>
   ·
@@ -154,6 +154,16 @@ ATB 的做法：**统一探测 → 统一解析 → 统一 Document schema → �
 ---
 
 ## 安装
+
+源码包有三种获取方式（Release 不含预编译 exe）：
+
+| 来源 | 位置 | 说明 |
+|---|---|---|
+| Release 资产 | `ATB-<版本>-src.zip` + `.sha256` | 打 tag 时由 CI 自动附加到 Release |
+| Actions 制品 | `tests` 工作流 → `ATB-src-<短 SHA>` | 每次提交自动生成，保留 90 天 |
+| GitHub 原生 | `https://github.com/Aniyra/ATB/archive/refs/tags/v2.1.0.zip` | 把 tag 换成 commit SHA 也可 |
+
+> 自 `1.3.4` 起 Release 不再附带单文件 exe；需要 exe 时用 `build.bat` 在本地构建。
 
 ```bat
 cd /d D:\ATB
@@ -601,6 +611,8 @@ python main.py err --json         :: 结构化输出，便于程序消费
 ---
 
 ## 打包（PyInstaller，单文件）
+
+CI 只生成源码包，不构建 exe；需要单文件 exe 时在本地执行：
 
 ```bat
 build.bat
