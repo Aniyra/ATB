@@ -163,7 +163,8 @@ ATB 的做法：**统一探测 → 统一解析 → 统一 Document schema → �
 | Actions 制品 | `tests` 工作流 → `ATB-src-<短 SHA>` | 每次提交自动生成，保留 90 天 |
 | GitHub 原生 | `https://github.com/Aniyra/ATB/archive/refs/tags/v2.1.0.zip` | 把 tag 换成 commit SHA 也可 |
 
-> 自 `1.3.4` 起 Release 不再附带单文件 exe；需要 exe 时用 `build.bat` 在本地构建。
+> 自 `2.0.0` 起 Release 不再附带单文件 exe；需要 exe 时用 `build.bat` 在本地构建。
+> 版本号沿革与判定规则见 [CHANGELOG.md](CHANGELOG.md)。
 
 ```bat
 cd /d D:\ATB

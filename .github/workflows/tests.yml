@@ -58,6 +58,12 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check tag against Conventional Commits
+        if: github.ref_type == 'tag'
+        run: python3 tools/version.py --check --tag "$GITHUB_REF_NAME"
 
       - name: Build source archive
         shell: bash

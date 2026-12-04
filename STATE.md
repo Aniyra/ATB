@@ -14,6 +14,7 @@ Make “supports format X” mechanically verifiable. S1–S5 done; S6 skeleton 
 - v2.0.0: `APP_VERSION` 1.3.4 → 2.0.0（SemVer Major：两条破坏性行为变更，见 Release 说明）；两个矩阵 `tool_version` 同步。
 - v2.0.1: `tools/freeze_baseline.py` 显式把 stdout/stderr 切到 UTF-8；Windows 控制台 cp1252 下不再 UnicodeEncodeError。
 - v2.1.0: S6 多 Agent 骨架 + 文件交接协议；fixture 生成器 `--force` 保护；无运行时/格式/MCP 变更。
+- 当前 tag `v2.1.0`；1.3.1 / 1.3.3 / 2.0.0 的 SemVer 级别与内容不符，不回改历史 tag；沿革见 `CHANGELOG.md`，下一个 breaking 发 `3.0.0`。
 
 ## In progress
 - None. S6 骨架（agents/ + tasks/ + tools/agent_check.py）、文件交接协议（report/review 状态机）与首个任务 ATB-fixtures-002 已完成；并行 worker 需人工先建 worktree。
@@ -25,7 +26,7 @@ Make “supports format X” mechanically verifiable. S1–S5 done; S6 skeleton 
 - `11bef9e` reached main before CI completed: the ruleset allows bypass of its 2 required checks. CI is advisory until the ruleset is tightened.
 - Global git user.email is still 15868544067@163.com; only the ATB repo-local identity is clean. History rewrite remains paused.
 - Fixture bytes for `pdf` / `docx` / `xlsx` / `pptx` / `mp3` / `mp4` / `png` / `jpg` depend on library versions; all eight generators refuse overwrite unless `--force`.
-- CI 只发布源码包：push 生成 Actions artifact（`ATB-src-<短 SHA>`，90 天），tag 额外附加到 Release；自 1.3.4 起不再发布 exe。
+- CI 只发布源码包：push 生成 Actions artifact（`ATB-src-<短 SHA>`，90 天），tag 额外附加到 Release；自 2.0.0 起不再发布 exe。
 - `L3_ALLOWED` includes 11 ids without fixtures; they must stay `untested`, not `fail`.
 - `agents/` 角色契约由 `tests/test_agents.py` 与 `tools/agent_check.py` 校验；角色间通信走 `tasks/<id>.report.md` / `tasks/<id>.review.md`；`git worktree` 会写 `.git/`，worktree 必须人工创建。
 - The README frozen table must never be replaced by generated content.
