@@ -1,4 +1,4 @@
-> DRAFT — S6 paused, not validated, do not use as instructions.
+> S6 骨架：契约由 `tools/agent_check.py` 机械校验；worktree 必须人工创建（见文末冲突说明）。
 
 # agents/ — 多 Agent 骨架
 

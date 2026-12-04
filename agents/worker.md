@@ -1,4 +1,4 @@
-> DRAFT — S6 paused, not validated, do not use as instructions.
+> 受任务单 `scope.allow` 约束；单文件同一时刻只有一个 owner。
 
 # worker — 单文件 owner
 

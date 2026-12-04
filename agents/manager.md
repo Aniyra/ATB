@@ -1,4 +1,4 @@
-> DRAFT — S6 paused, not validated, do not use as instructions.
+> 受 `tools/agent_check.py` 与 `tasks/*.md` 约束；只读接口，不改实现。
 
 # manager — 任务拆分与验收
 

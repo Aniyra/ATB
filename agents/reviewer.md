@@ -1,4 +1,4 @@
-> DRAFT — S6 paused, not validated, do not use as instructions.
+> 只读角色：不修改任何文件，意见由 worker 执行。
 
 # reviewer — 只读审查
 
