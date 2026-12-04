@@ -11,7 +11,7 @@ Python 3.10+, standard library + optional dependencies, zero MCP SDK dependency.
 - `tests/` — unittest suite; `tests/fixtures/<id>/` holds `sample_01.<ext>`, `expect.json`, `_make/make_fixture.py`.
 - `docs/` — frozen `docs/claims_baseline.json`; generated `docs/MATRIX.md`, `docs/matrix.full.json`, `docs/matrix.minimal.json`; `FORMAT_AUDIT.md`.
 - `tools/` — `freeze_baseline.py`, `agent_check.py`（任务单契约校验）。
-- `tasks/` — 任务单（`TEMPLATE.md` + 具体任务），由 `agent_check.py` 校验。
+- `tasks/` — 任务单（`TEMPLATE.md` + 具体任务）；`<id>.report.md` / `<id>.review.md` 为角色交接通道，由 `agent_check.py` 校验。
 - `agents/` — manager / worker / reviewer 角色契约（信息防火墙、单文件 owner）。
 - `skills/atb/SKILL.md` — agent-facing skill: when to use ATB, tool choice, token budget.
 - `requirements.txt` (full) / `requirements-minimal.txt` (stdlib + Pillow + PyYAML).

@@ -9,7 +9,9 @@
 - 指出未验证结论，要求标注 `[未验证]`
 
 ## 不修改
-- 任何文件。审查意见写进报告，由 worker 执行。
+- 任何代码或文档。唯一允许写的是 `tasks/<id>.review.md`：`## round N` +
+  `### findings` / `### verdict`，verdict 只能是 `pass` / `reject` / `blocked`；
+  意见由 worker 在下一轮 report 里执行。
 
 ## 判定口径
 - `pass` 必须有 fixture + 断言 + 证据链

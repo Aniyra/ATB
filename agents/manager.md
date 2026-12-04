@@ -16,7 +16,8 @@
 
 ## 产出
 - 一个 `tasks/<id>.md`，含 `scope.allow` / `scope.deny` / 可执行 acceptance
-- 验收判定：只认命令退出码与 JSON 证据，不认叙述
+- 验收判定：只认命令退出码与 JSON 证据，不认叙述；必须先看到
+  `tasks/<id>.report.md` 与 `tasks/<id>.review.md` 且最后一轮 verdict 为 `pass`
 
 ## 禁止
 - 自己改代码

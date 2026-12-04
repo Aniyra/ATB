@@ -8,6 +8,8 @@
 ## 必须
 - 先读再改；不猜测接口
 - 改完跑任务单 acceptance 的全部命令，贴真实输出
+- 每轮把结果写进 `tasks/<id>.report.md`：`## round N` + `### changes` / `### commands` / `### questions`，
+  命令必须带退出码；被 blocked 时 questions 写具体问题
 - 若 acceptance 与现状冲突，停下并报告，不改断言
 
 ## 禁止

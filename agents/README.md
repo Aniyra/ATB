@@ -21,6 +21,8 @@
 4. 验收命令必须是既有门禁（unittest / `formats --matrix --check` / `--write-docs` / `freeze_baseline --check`）。
    不接受 `pytest`、`skip`、`assert True`、`except: pass`。
 5. 首个任务只做一个小模块，跑通契约后再并行。
+6. 角色之间不直接对话，用 `<id>.report.md` / `<id>.review.md` 交接（见 `tasks/README.md`）；
+   `agent_check` 校验轮次交替与 verdict 枚举。
 
 ## 与项目硬规则的冲突（已知，未绕过）
 

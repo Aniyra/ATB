@@ -43,6 +43,39 @@ python tools/agent_check.py
 - [ ] 通过
 """
 
+REPORT = """## round 1
+
+### changes
+- tests/fixtures/pdf
+
+### commands
+- `python -m unittest discover -s tests` → exit 0
+
+### questions
+- 无
+"""
+
+REPORT_ROUND2 = """## round 2
+
+### changes
+- tests/fixtures/docx
+
+### commands
+- `python -m unittest discover -s tests` → exit 0
+
+### questions
+- 无
+"""
+
+REVIEW = """## round 1
+
+### findings
+- 无
+
+### verdict
+pass
+"""
+
 
 def _write(folder: str, name: str, text: str) -> None:
     with open(os.path.join(folder, name), "w", encoding="utf-8") as f:
@@ -74,6 +107,58 @@ class AgentCheckTest(unittest.TestCase):
                 "pytest -q  # assert True"))
             errors = agent_check.check_tasks(d, check_paths=False)
             self.assertTrue(any("被禁断言" in e for e in errors), errors)
+
+    def test_report_requires_sections(self):
+        with tempfile.TemporaryDirectory() as d:
+            _write(d, "ATB-demo-001.md", VALID)
+            _write(d, "ATB-demo-001.report.md",
+                   "## round 1\n\n### changes\n- tests/fixtures/pdf\n")
+            errors = agent_check.check_tasks(d, check_paths=False)
+            self.assertTrue(any("### commands" in e for e in errors), errors)
+
+    def test_review_without_report_is_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            _write(d, "ATB-demo-001.md", VALID)
+            _write(d, "ATB-demo-001.review.md", REVIEW)
+            errors = agent_check.check_tasks(d, check_paths=False)
+            self.assertTrue(any("没有对应 report" in e for e in errors), errors)
+
+    def test_illegal_verdict_is_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            _write(d, "ATB-demo-001.md", VALID)
+            _write(d, "ATB-demo-001.report.md", REPORT)
+            _write(d, "ATB-demo-001.review.md", REVIEW.replace("pass", "lgtm"))
+            errors = agent_check.check_tasks(d, check_paths=False)
+            self.assertTrue(any("verdict 非法" in e for e in errors), errors)
+
+    def test_reject_then_second_round_is_accepted(self):
+        with tempfile.TemporaryDirectory() as d:
+            _write(d, "ATB-demo-001.md", VALID)
+            _write(d, "ATB-demo-001.report.md", REPORT + "\n" + REPORT_ROUND2)
+            _write(d, "ATB-demo-001.review.md", REVIEW.replace("pass", "reject"))
+            self.assertEqual(agent_check.check_tasks(d, check_paths=False), [])
+
+    def test_pass_blocks_further_rounds(self):
+        with tempfile.TemporaryDirectory() as d:
+            _write(d, "ATB-demo-001.md", VALID)
+            _write(d, "ATB-demo-001.report.md", REPORT + "\n" + REPORT_ROUND2)
+            _write(d, "ATB-demo-001.review.md", REVIEW)
+            errors = agent_check.check_tasks(d, check_paths=False)
+            self.assertTrue(any("verdict=pass" in e for e in errors), errors)
+
+    def test_blocked_requires_questions(self):
+        with tempfile.TemporaryDirectory() as d:
+            _write(d, "ATB-demo-001.md", VALID)
+            _write(d, "ATB-demo-001.report.md", REPORT)
+            _write(d, "ATB-demo-001.review.md", REVIEW.replace("pass", "blocked"))
+            errors = agent_check.check_tasks(d, check_paths=False)
+            self.assertTrue(any("questions 为空" in e for e in errors), errors)
+
+    def test_orphan_handoff_is_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            _write(d, "ATB-demo-001.report.md", REPORT)
+            errors = agent_check.check_tasks(d, check_paths=False)
+            self.assertTrue(any("找不到对应任务单" in e for e in errors), errors)
 
     def test_role_docs_are_present_and_not_draft(self):
         for name in ("README.md", "manager.md", "worker.md", "reviewer.md"):
