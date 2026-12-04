@@ -30,6 +30,7 @@ Make “supports format X” mechanically verifiable. S1–S5 done; S6 skeleton 
 - `L3_ALLOWED` includes 11 ids without fixtures; they must stay `untested`, not `fail`.
 - `agents/` 角色契约由 `tests/test_agents.py` 与 `tools/agent_check.py` 校验；角色间通信走 `tasks/<id>.report.md` / `tasks/<id>.review.md`；`git worktree` 会写 `.git/`，worktree 必须人工创建。
 - The README frozen table must never be replaced by generated content.
+- 版本校验器只校验 tag / `config.APP_VERSION` / 提交类型一致；pre-release 不支持；CI 的 tag 路径尚未实跑，首次验收在下一次打 tag（见 `CHANGELOG.md` 的「校验器的边界」）。
 
 ## Next
 - 并行 worker 试点：人工创建工作树后按 `tasks/TEMPLATE.md` 派单（同一文件只能一个 owner）。

@@ -24,6 +24,9 @@
 问题不是“跨度太大”，而是“位置错了”：一次 `2.0.0` 被拆成「`1.3.3` 的 patch + `2.0.0` 的空壳」，
 中间 20 天里最狠的一刀藏在了 patch 里。
 
+关于 2.0.0 的归类：它的两条变更**只在缺失依赖的降级路径触发**，完整依赖环境行为不变，
+因此按“边缘路径”归入 minor；如果影响完整依赖环境，则应为 major。
+
 处理原则：
 
 - 历史 tag 全部保留，不重写、不重发，避免让已下载旧版本的人更混乱。
@@ -59,6 +62,14 @@
 - `fix(scope): ...` → patch
 - `type(scope)!: ...` 或正文含 `BREAKING CHANGE:` → major
 - `chore(release): ...` 不参与推导
+
+## 校验器的边界（已知限制）
+
+- 只校验 tag 内容、`config.py` 的 `APP_VERSION`、提交类型三者一致；**不判断该 tag 是否为最新版本**。
+- `--check` 不带 `--tag` 时要求 HEAD 正好在 `vX.Y.Z` tag 上；审计旧提交请显式传 `--tag`。
+- pre-release（`v2.2.0-rc1`）和非 semver tag（`vtest`）不参与推导，会给出明确错误，不会抛 traceback。
+- CI 的 tag 校验只在真正推送 tag 时执行；branch push 会 skip，因此**首次真实验收是下一次打 tag**。
+- `feat(tools)` 已把下一版本锁定为 `2.2.0`；若只想发 patch，需要把该提交改成 `chore(tools)`。
 
 ## 当前状态
 
